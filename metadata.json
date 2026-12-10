@@ -1,0 +1,6 @@
+{
+  "name": "MAHIN — Professional Video Editor",
+  "description": "Turning raw footage into stories. Creative video editing portfolio for MAHIN featuring YouTube edits, Reels & Shorts, motion graphics, and client inquiry booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

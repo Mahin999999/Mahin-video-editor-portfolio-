@@ -1,0 +1,204 @@
+import type { Profile, Project, SiteSettings, Skill } from '../types/portfolio';
+
+export const HERO_BANNER_IMAGE = '/assets/aistudio/Picsart_26-12-10_19-55-57-345_7dfe8012.png';
+export const SHOWREEL_POSTER_IMAGE = '/src/assets/images/hero_center_banner_1796906873850.jpg';
+export const PROFILE_PORTRAIT_IMAGE = '/src/assets/images/mahin_profile_portrait_1796906874709.jpg';
+export const YOUTUBE_DOC_IMAGE = '/src/assets/images/project_youtube_doc_1796906876755.jpg';
+export const COMMERCIAL_SPOT_IMAGE = '/src/assets/images/project_commercial_spot_1796906875738.jpg';
+export const MOTION_GRAPHICS_IMAGE = '/src/assets/images/project_motion_graphics_1796906878164.jpg';
+export const REEL_VERTICAL_IMAGE = '/src/assets/images/project_reel_vertical_1796906877863.jpg';
+
+export const DEFAULT_PROFILE: Profile = {
+  name: 'MAHIN',
+  title: 'Professional Video Editor',
+  tagline: 'Turning raw footage into stories ✌️',
+  bioEn:
+    "I'm MAHIN, an intermediate video editor who enjoys turning ideas and raw footage into compelling visual stories. I focus on creating engaging, polished, and meaningful video experiences for creators, brands, and storytellers across Bangladesh and internationally.",
+  bioBn:
+    'আমি মাহিন, একজন ইন্টারমিডিয়েট পেশাদার ভিডিও এডিটর। আমার ভালোলাগা হলো কাঁচা ফুটেজ ও আইডিয়াকে প্রাণবন্ত, পরিচ্ছন্ন এবং অর্থবহ ভিজ্যুয়াল গল্পে রূপান্তর করা। দেশি ও আন্তর্জাতিক ক্রিয়েটর এবং ব্র্যান্ডের জন্য দর্শক-আকর্ষী ভিডিও তৈরিতে আমি মনোযোগী।',
+  philosophyEn:
+    'Every cut should earn its place on the timeline — balancing rhythm, sound texture, and emotion so the viewer stays locked in from frame one.',
+  philosophyBn:
+    'টাইমলাইনের প্রতিটি কাট যেন গল্পকে এগিয়ে নিয়ে যায়—ছন্দ, সাউন্ড এবং রঙের সামঞ্জস্যে দর্শককে প্রথম ফ্রেম থেকেই ধরে রাখাই আমার লক্ষ্য।',
+  profilePhotoUrl: PROFILE_PORTRAIT_IMAGE,
+  heroBannerUrl: HERO_BANNER_IMAGE,
+  showreelUrl: '',
+  showreelProvider: 'youtube',
+  showreelPosterUrl: SHOWREEL_POSTER_IMAGE,
+  availabilityStatus: 'available',
+  availabilityTextEn: 'Open for Freelance & Monthly Retainers',
+  availabilityTextBn: 'ফ্রিল্যান্স ও মাসিক প্রজেক্টের জন্য প্রস্তুত',
+  experienceLevel: 'Intermediate · All-Round Video Editor',
+};
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  whatsappNumber: '+8801700000000',
+  contactEmail: 'itzmahinbabu@gmail.com',
+  facebookUrl: 'https://facebook.com',
+  youtubeUrl: 'https://youtube.com',
+  instagramUrl: 'https://instagram.com',
+  seoTitle: 'MAHIN | Professional Video Editor & Creative Storyteller',
+  seoDescription:
+    "Explore MAHIN's creative video editing portfolio. Discover YouTube editing, cinematic videos, reels, shorts, and motion graphics. Let's create something amazing.",
+  socialImageUrl: HERO_BANNER_IMAGE,
+  defaultLanguage: 'en',
+  footerTextEn: 'Crafted for storytellers, creators, and modern brands.',
+  footerTextBn: 'ক্রিয়েটর, স্টোরিটেলার এবং আধুনিক ব্র্যান্ডের জন্য নির্মিত।',
+};
+
+export const DEFAULT_PROJECTS: Project[] = [
+  {
+    id: 'latest-mahin-project',
+    title: 'SICIP Technical Training Promo',
+    slug: 'sicip-technical-training-promo',
+    description:
+      'Commercial and motion-graphics promo edit for the SICIP skills training program at Saidpur Govt. Technical School & College — featuring kinetic Bengali typography, animated stipend counters, and crisp documentary pacing.',
+    category: 'Commercial Videos',
+    videoProvider: 'mp4',
+    videoUrl: '/assets/aistudio/latest_project_web.mp4',
+    thumbnailUrl: '/assets/aistudio/latest_project_poster.jpg',
+    aspectRatio: '16:9',
+    duration: '00:45',
+    featured: true,
+    published: true,
+    isSample: false,
+    displayOrder: 1,
+  },
+];
+
+export const SAMPLE_PROJECTS: Project[] = [];
+
+export const DEFAULT_SKILLS: Skill[] = [
+  {
+    id: 'skill-video-editing',
+    name: 'Video Editing',
+    nameBn: 'ভিডিও এডিটিং',
+    type: 'skill',
+    level: 'Core Craft',
+    description: 'Narrative structure, rhythmic cuts, J/L-cuts, and clean pacing.',
+    iconName: 'Scissors',
+    displayOrder: 1,
+    published: true,
+  },
+  {
+    id: 'skill-motion-graphics',
+    name: 'Motion Graphics',
+    nameBn: 'মোশন গ্রাফিক্স',
+    type: 'skill',
+    level: 'Animation',
+    description: 'Kinetic typography, lower thirds, logo stings, and graph-editor easing.',
+    iconName: 'Layers',
+    displayOrder: 2,
+    published: true,
+  },
+  {
+    id: 'skill-color-grading',
+    name: 'Color Grading',
+    nameBn: 'কালার গ্রেডিং',
+    type: 'skill',
+    level: 'Finishing',
+    description: 'Balanced exposure, skin-tone protection, and cohesive visual looks.',
+    iconName: 'Sliders',
+    displayOrder: 3,
+    published: true,
+  },
+  {
+    id: 'skill-sound-design',
+    name: 'Sound Design',
+    nameBn: 'সাউন্ড ডিজাইন',
+    type: 'skill',
+    level: 'Audio Mix',
+    description: 'Dialogue cleanup, foley risers, whooshes, and music beat-syncing.',
+    iconName: 'Volume2',
+    displayOrder: 4,
+    published: true,
+  },
+  {
+    id: 'skill-storytelling',
+    name: 'Storytelling',
+    nameBn: 'স্টোরিটেলিং',
+    type: 'skill',
+    level: 'Narrative',
+    description: 'Strong hooks, retention curves, and emotional arc construction.',
+    iconName: 'Film',
+    displayOrder: 5,
+    published: true,
+  },
+  {
+    id: 'skill-vfx',
+    name: 'Visual Effects',
+    nameBn: 'ভিজ্যুয়াল ইফেক্টস',
+    type: 'skill',
+    level: 'Compositing',
+    description: 'Clean masking, speed-ramp blending, tracking, and subtle compositing.',
+    iconName: 'Wand2',
+    displayOrder: 6,
+    published: true,
+  },
+  {
+    id: 'skill-social-editing',
+    name: 'Social Media Editing',
+    nameBn: 'সোশ্যাল মিডিয়া এডিটিং',
+    type: 'skill',
+    level: 'Short-Form',
+    description: 'Platform-native 9:16 Reels, Shorts, and TikTok edits with crisp subtitles.',
+    iconName: 'Smartphone',
+    displayOrder: 7,
+    published: true,
+  },
+  {
+    id: 'software-premiere-pro',
+    name: 'Adobe Premiere Pro',
+    nameBn: 'অ্যাডোবি প্রিমিয়ার প্রো',
+    type: 'software',
+    level: 'Primary NLE',
+    description: 'Long-form YouTube timelines, multi-cam sync, and narrative assembly.',
+    iconName: 'Clapperboard',
+    displayOrder: 8,
+    published: true,
+  },
+  {
+    id: 'software-after-effects',
+    name: 'Adobe After Effects',
+    nameBn: 'অ্যাডোবি আফটার ইফেক্টস',
+    type: 'software',
+    level: 'Motion & VFX',
+    description: 'Custom typography, keyframe animation, transitions, and compositing.',
+    iconName: 'Layers',
+    displayOrder: 9,
+    published: true,
+  },
+  {
+    id: 'software-davinci-resolve',
+    name: 'DaVinci Resolve',
+    nameBn: 'ডাভিঞ্চি রিজলভ',
+    type: 'software',
+    level: 'Color & Finishing',
+    description: 'Node-based color grading, shot matching, and final mastering.',
+    iconName: 'Aperture',
+    displayOrder: 10,
+    published: true,
+  },
+  {
+    id: 'software-photoshop',
+    name: 'Adobe Photoshop',
+    nameBn: 'অ্যাডোবি ফটোশপ',
+    type: 'software',
+    level: 'Thumbnails & Assets',
+    description: 'High-CTR YouTube thumbnails, layered cutouts, and title graphics.',
+    iconName: 'Image',
+    displayOrder: 11,
+    published: true,
+  },
+  {
+    id: 'software-capcut',
+    name: 'CapCut',
+    nameBn: 'ক্যাপকাট',
+    type: 'software',
+    level: 'Rapid Short-Form',
+    description: 'Fast turnaround vertical cuts, captions, and social-ready exports.',
+    iconName: 'Smartphone',
+    displayOrder: 12,
+    published: true,
+  },
+];

@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized portfolio administrator account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio video project item.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "YouTube Videos",
+            "Reels & Shorts",
+            "Cinematic Videos",
+            "Motion Graphics",
+            "Commercial Videos"
+          ]
+        },
+        "videoProvider": {
+          "type": "string",
+          "enum": ["youtube", "vimeo", "googledrive", "mp4", "cloudinary", "mux"]
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "4:3", "1:1"]
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "displayOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "description",
+        "category",
+        "videoProvider",
+        "videoUrl",
+        "thumbnailUrl",
+        "aspectRatio",
+        "featured",
+        "published",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Public profile, hero centerpiece banner, showreel, and bilingual biography for MAHIN.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bioEn": { "type": "string", "maxLength": 2500 },
+        "bioBn": { "type": "string", "maxLength": 2500 },
+        "philosophyEn": { "type": "string", "maxLength": 1000 },
+        "philosophyBn": { "type": "string", "maxLength": 1000 },
+        "profilePhotoUrl": { "type": "string", "maxLength": 1000 },
+        "heroBannerUrl": { "type": "string", "maxLength": 1000 },
+        "showreelUrl": { "type": "string", "maxLength": 1000 },
+        "showreelProvider": {
+          "type": "string",
+          "enum": ["youtube", "vimeo", "googledrive", "mp4", "cloudinary", "mux"]
+        },
+        "showreelPosterUrl": { "type": "string", "maxLength": 1000 },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["available", "limited", "booked"]
+        },
+        "availabilityTextEn": { "type": "string", "maxLength": 120 },
+        "availabilityTextBn": { "type": "string", "maxLength": 120 },
+        "experienceLevel": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "title",
+        "tagline",
+        "bioEn",
+        "bioBn",
+        "profilePhotoUrl",
+        "heroBannerUrl",
+        "showreelUrl",
+        "showreelProvider",
+        "showreelPosterUrl",
+        "availabilityStatus",
+        "experienceLevel",
+        "updatedAt"
+      ]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Video editing discipline or software tool card.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["skill", "software"] },
+        "level": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 400 },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "displayOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "displayOrder", "published", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Client project inquiry submitted through the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "projectType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "preferredDeadline": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["new", "read", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "projectType",
+        "description",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global contact details, social URLs, SEO metadata, and site configuration.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "socialImageUrl": { "type": "string", "maxLength": 1000 },
+        "defaultLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "footerTextEn": { "type": "string", "maxLength": 200 },
+        "footerTextBn": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "whatsappNumber",
+        "contactEmail",
+        "facebookUrl",
+        "seoTitle",
+        "seoDescription",
+        "defaultLanguage",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized admin users"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio video projects"
+    },
+    "/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public profile and showreel/banner settings"
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Editable skills and software expertise cards"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private client inquiries (PII restricted to admin)"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public contact links, social URLs, and SEO settings"
+    }
+  }
+}

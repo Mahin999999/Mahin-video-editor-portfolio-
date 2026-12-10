@@ -1,0 +1,131 @@
+{
+  "nav": {
+    "home": "Home",
+    "works": "Works",
+    "about": "About",
+    "skills": "Skills",
+    "contact": "Contact",
+    "hireMe": "Hire Me",
+    "admin": "Admin"
+  },
+  "hero": {
+    "roleLabel": "Professional Video Editor",
+    "availableLabel": "Available for Projects",
+    "limitedLabel": "Limited Slots Available",
+    "bookedLabel": "Currently Booked",
+    "headline": "TURNING RAW FOOTAGE INTO STORIES.",
+    "subtext": "I'm MAHIN, a creative video editor passionate about transforming ordinary footage into engaging visual experiences.",
+    "tagline": "Turning raw footage into stories ✌️",
+    "playShowreel": "Play Showreel",
+    "viewWork": "View My Work",
+    "hireMe": "Hire Me",
+    "scrollDown": "Scroll to explore"
+  },
+  "works": {
+    "kicker": "Selected Portfolio",
+    "title": "Featured Projects",
+    "subtitle": "Curated edits across YouTube storytelling, vertical reels, commercials, and motion design.",
+    "all": "All Projects",
+    "youtube": "YouTube Videos",
+    "reels": "Reels & Shorts",
+    "cinematic": "Cinematic Videos",
+    "motion": "Motion Graphics",
+    "commercial": "Commercial Videos",
+    "watchProject": "Watch Project",
+    "sampleNote": "Sample Project",
+    "featured": "Featured",
+    "emptyTitle": "No projects published yet",
+    "emptySubtitle": "New video projects added from the Admin Studio will appear here."
+  },
+  "youtube": {
+    "kicker": "Long-Form Storytelling",
+    "title": "YouTube Editing Showcase",
+    "subtitle": "Retention-driven pacing, crisp sound design, and narrative flow built for modern YouTube channels."
+  },
+  "reels": {
+    "kicker": "Vertical 9:16 Cuts",
+    "title": "Reels & Shorts Showcase",
+    "subtitle": "High-impact vertical edits crafted for Instagram Reels, YouTube Shorts, and TikTok."
+  },
+  "motion": {
+    "kicker": "Design & Rhythm",
+    "title": "Motion Graphics & Animation",
+    "subtitle": "Kinetic typography, logo animations, clean transitions, and custom visual effects compositions."
+  },
+  "about": {
+    "kicker": "About MAHIN",
+    "headline": "BEHIND EVERY FRAME, THERE'S A STORY.",
+    "experienceLabel": "Experience Level",
+    "philosophyLabel": "Creative Philosophy",
+    "cta": "Start a Conversation",
+    "showAbout": "About Me",
+    "hideAbout": "Hide About"
+  },
+  "skills": {
+    "kicker": "Craft & Toolkit",
+    "title": "Skills & Software Expertise",
+    "subtitle": "Core post-production disciplines and editing software used across daily client projects.",
+    "disciplines": "Editing Disciplines",
+    "software": "Software Stack",
+    "seeSkills": "See Skills",
+    "hideSkills": "Hide Skills"
+  },
+  "contact": {
+    "kicker": "Start a Project",
+    "headline": "HAVE A PROJECT IN MIND?",
+    "subtext": "Let's turn your ideas into something worth watching.",
+    "whatsappBtn": "Message on WhatsApp",
+    "emailBtn": "Send an Email",
+    "facebookBtn": "Facebook Profile",
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "projectType": "Project Type",
+      "selectProjectType": "Select project type",
+      "budgetRange": "Budget Range (Optional)",
+      "budgetPlaceholder": "e.g. $150 - $500 or BDT 15,000+",
+      "preferredDeadline": "Preferred Deadline (Optional)",
+      "deadlinePlaceholder": "e.g. Within 7 days",
+      "description": "Project Description",
+      "descriptionPlaceholder": "Share your footage details, video length, reference style, or goals...",
+      "submit": "Send Inquiry",
+      "sending": "Sending...",
+      "successTitle": "Inquiry Sent Successfully",
+      "successBody": "Thank you for reaching out. MAHIN will review your project brief and reply shortly.",
+      "validationName": "Please enter at least 2 characters for your full name.",
+      "validationEmail": "Please enter a valid email address.",
+      "validationType": "Please choose a project type.",
+      "validationDescription": "Please describe your project (at least 10 characters)."
+    },
+    "projectTypes": {
+      "youtube": "YouTube Long-Form Video",
+      "reels": "Reels / Shorts / TikTok",
+      "cinematic": "Cinematic / Documentary",
+      "motion": "Motion Graphics & Logo Animation",
+      "commercial": "Commercial / Brand Ad",
+      "other": "Other Video Project"
+    }
+  },
+  "footer": {
+    "quickLinks": "Navigation",
+    "connect": "Connect",
+    "backToTop": "Back to Top",
+    "adminLogin": "Admin Studio"
+  },
+  "latest": {
+    "kicker": "Latest Release",
+    "title": "Latest Project",
+    "subtitle": "Watch my most recent edit straight from the timeline.",
+    "watchVideo": "Watch Video",
+    "pauseVideo": "Pause Video",
+    "openDrive": "Open in Google Drive"
+  },
+  "video": {
+    "close": "Close Player",
+    "loading": "Loading video player...",
+    "unsupported": "This video link could not be loaded safely.",
+    "openExternal": "Open in Google Drive"
+  }
+}
