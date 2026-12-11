@@ -31,7 +31,7 @@ export function LatestProjectSection({
     realProjects.find((p) => p.featured) ?? realProjects[0];
 
   const resolvedLeadSource = resolveVideoSource(
-    leadProject.videoUrl,
+    assetUrl(leadProject.videoUrl),
     leadProject.videoProvider,
   );
   const isDirectVideo = resolvedLeadSource?.type === 'video';
@@ -79,7 +79,7 @@ export function LatestProjectSection({
   const leadPoster =
     fallbackThumb[leadProject.id] || !leadProject.thumbnailUrl
       ? COMMERCIAL_SPOT_IMAGE
-      : leadProject.thumbnailUrl;
+      : assetUrl(leadProject.thumbnailUrl);
 
   return (
     <section
@@ -303,7 +303,7 @@ export function LatestProjectSection({
                     src={
                       fallbackThumb[project.id] || !project.thumbnailUrl
                         ? COMMERCIAL_SPOT_IMAGE
-                        : project.thumbnailUrl
+                        : assetUrl(project.thumbnailUrl)
                     }
                     alt={project.title}
                     loading="lazy"

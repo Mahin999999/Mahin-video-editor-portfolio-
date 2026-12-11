@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Play, Tv } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
 import type { Project } from '../types/portfolio';
 import type { ActiveVideoItem } from './VideoLightbox';
 
@@ -68,7 +69,7 @@ export function YouTubeShowcase({
               >
                 {!broken[project.id] && project.thumbnailUrl ? (
                   <img
-                    src={project.thumbnailUrl}
+                    src={assetUrl(project.thumbnailUrl)}
                     alt={project.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"

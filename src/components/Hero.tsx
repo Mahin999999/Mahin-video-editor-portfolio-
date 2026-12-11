@@ -62,10 +62,14 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
 
   const resolvedBannerUrl =
     !profile.heroBannerUrl ||
-    profile.heroBannerUrl === '/src/assets/images/hero_center_banner_1796906873850.jpg' ||
-    profile.heroBannerUrl === '/assets/aistudio/Picsart_26-12-10_19-36-31-322_017190d1.png'
+    profile.heroBannerUrl.includes('hero_center_banner_1796906873850.jpg') ||
+    profile.heroBannerUrl.includes('Picsart_26-12-10_19-36-31-322_017190d1.png')
       ? HERO_BANNER_IMAGE
       : assetUrl(profile.heroBannerUrl);
+
+  useEffect(() => {
+    setBannerError(false);
+  }, [resolvedBannerUrl]);
 
   const hasRealShowreel =
     Boolean(profile.showreelUrl?.trim()) &&

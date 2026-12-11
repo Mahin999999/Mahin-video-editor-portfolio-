@@ -43,7 +43,10 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
     };
   }, [video, onClose]);
 
-  const parsed = video ? resolveVideoSource(video.videoUrl, video.videoProvider) : null;
+  const parsed = video
+    ? resolveVideoSource(assetUrl(video.videoUrl), video.videoProvider)
+    : null;
+  const resolvedPoster = video?.thumbnailUrl ? assetUrl(video.thumbnailUrl) : undefined;
   const isVertical = video?.aspectRatio === '9:16';
 
   return (
@@ -126,7 +129,7 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
               ) : (
                 <video
                   key={parsed.embedUrl}
-                  poster={video.thumbnailUrl || undefined}
+                  poster={resolvedPoster}
                   controls
                   autoPlay
                   playsInline

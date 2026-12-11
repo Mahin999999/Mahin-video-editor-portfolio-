@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronDown, User } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
 import type { Profile } from '../types/portfolio';
 
 interface AboutSectionProps {
@@ -13,6 +14,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
   const [photoError, setPhotoError] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  const resolvedPhotoUrl = assetUrl(profile.profilePhotoUrl);
   const bioText = lang === 'bn' ? profile.bioBn || profile.bioEn : profile.bioEn;
   const philosophyText =
     lang === 'bn'
@@ -73,9 +75,9 @@ export function AboutSection({ profile }: AboutSectionProps) {
                   className="lg:col-span-5"
                 >
                   <div className="h-full min-h-[340px] rounded-2xl overflow-hidden bg-[#171525] border border-[#171525]/10 shadow-lg">
-                    {!photoError && profile.profilePhotoUrl ? (
+                    {!photoError && resolvedPhotoUrl ? (
                       <img
-                        src={profile.profilePhotoUrl}
+                        src={resolvedPhotoUrl}
                         alt={`${profile.name} — ${profile.title}`}
                         loading="lazy"
                         referrerPolicy="no-referrer"

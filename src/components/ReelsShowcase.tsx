@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Play, Smartphone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
 import type { Project } from '../types/portfolio';
 import type { ActiveVideoItem } from './VideoLightbox';
 
@@ -69,7 +70,7 @@ export function ReelsShowcase({
             >
               {!broken[reel.id] && reel.thumbnailUrl ? (
                 <img
-                  src={reel.thumbnailUrl}
+                  src={assetUrl(reel.thumbnailUrl)}
                   alt={reel.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"

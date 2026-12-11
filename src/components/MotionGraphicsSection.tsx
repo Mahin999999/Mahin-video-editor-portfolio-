@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Layers, Play, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
 import { MOTION_GRAPHICS_IMAGE } from '../lib/defaults';
 import type { Project } from '../types/portfolio';
 import type { ActiveVideoItem } from './VideoLightbox';
@@ -122,7 +123,11 @@ export function MotionGraphicsSection({
               >
                 {!imgError ? (
                   <img
-                    src={leadMotion.thumbnailUrl || MOTION_GRAPHICS_IMAGE}
+                    src={
+                      leadMotion.thumbnailUrl
+                        ? assetUrl(leadMotion.thumbnailUrl)
+                        : MOTION_GRAPHICS_IMAGE
+                    }
                     alt={leadMotion.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
