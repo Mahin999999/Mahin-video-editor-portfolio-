@@ -45,7 +45,13 @@ export function ReelsShowcase({
         </div>
 
         {/* 9:16 Vertical Gallery: loads lightweight thumbnail posters only until clicked */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div
+          className={`grid gap-4 sm:gap-6 ${
+            reelProjects.length === 1
+              ? 'grid-cols-1 max-w-[300px] sm:max-w-[320px]'
+              : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
+          }`}
+        >
           {reelProjects.map((reel, idx) => (
             <motion.button
               key={reel.id}

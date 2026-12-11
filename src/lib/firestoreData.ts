@@ -113,8 +113,24 @@ export async function fetchPublicPortfolioData(): Promise<{
         : p,
     );
 
+  const builtInShort = DEFAULT_PROJECTS[1];
+  const hasShortInFirestore =
+    Boolean(builtInShort) &&
+    projects.some(
+      (p) =>
+        p.id === builtInShort.id ||
+        p.videoUrl.includes('chachra_ward9_explainer_9b0d2f99.mp4'),
+    );
+
+  const finalProjects =
+    publishedProjects.length === 0
+      ? DEFAULT_PROJECTS
+      : builtInShort && !hasShortInFirestore
+        ? [...publishedProjects, builtInShort]
+        : publishedProjects;
+
   return {
-    projects: publishedProjects.length > 0 ? publishedProjects : DEFAULT_PROJECTS,
+    projects: finalProjects,
     profile,
     skills: skills.length > 0 ? skills : DEFAULT_SKILLS,
     settings,

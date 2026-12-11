@@ -65,6 +65,23 @@ export const DEFAULT_PROJECTS: Project[] = [
     isSample: false,
     displayOrder: 1,
   },
+  {
+    id: 'chachra-ward9-explainer-reel',
+    title: 'Chachra Union Ward 9 — Civic Motion Short',
+    slug: 'chachra-ward9-civic-motion-short',
+    description:
+      'Vertical 9:16 civic motion-graphics short for Ward 9, Chachra Union — featuring kinetic Bengali typography, animated RTI legal cards, and clean timeline pacing.',
+    category: 'Reels & Shorts',
+    videoProvider: 'mp4',
+    videoUrl: assetUrl('/assets/aistudio/chachra_ward9_explainer_9b0d2f99.mp4'),
+    thumbnailUrl: assetUrl('/assets/aistudio/chachra_ward9_explainer_poster.jpg'),
+    aspectRatio: '9:16',
+    duration: '00:51',
+    featured: false,
+    published: true,
+    isSample: false,
+    displayOrder: 2,
+  },
 ];
 
 export const SAMPLE_PROJECTS: Project[] = [];

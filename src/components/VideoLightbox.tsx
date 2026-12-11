@@ -133,6 +133,8 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
                   controls
                   autoPlay
                   playsInline
+                  preload="metadata"
+                  onLoadedMetadata={() => setLoading(false)}
                   onLoadedData={() => setLoading(false)}
                   onCanPlay={() => setLoading(false)}
                   onError={() => setLoading(false)}
