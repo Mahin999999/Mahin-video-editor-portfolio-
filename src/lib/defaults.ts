@@ -1,12 +1,13 @@
 import type { Profile, Project, SiteSettings, Skill } from '../types/portfolio';
+import { assetUrl } from './assets';
 
-export const HERO_BANNER_IMAGE = '/assets/aistudio/Picsart_26-12-10_19-55-57-345_7dfe8012.png';
-export const SHOWREEL_POSTER_IMAGE = '/src/assets/images/hero_center_banner_1796906873850.jpg';
-export const PROFILE_PORTRAIT_IMAGE = '/src/assets/images/mahin_profile_portrait_1796906874709.jpg';
-export const YOUTUBE_DOC_IMAGE = '/src/assets/images/project_youtube_doc_1796906876755.jpg';
-export const COMMERCIAL_SPOT_IMAGE = '/src/assets/images/project_commercial_spot_1796906875738.jpg';
-export const MOTION_GRAPHICS_IMAGE = '/src/assets/images/project_motion_graphics_1796906878164.jpg';
-export const REEL_VERTICAL_IMAGE = '/src/assets/images/project_reel_vertical_1796906877863.jpg';
+export const HERO_BANNER_IMAGE = assetUrl('/assets/aistudio/Picsart_26-12-10_19-55-57-345_7dfe8012.png');
+export const SHOWREEL_POSTER_IMAGE = assetUrl('/src/assets/images/hero_center_banner_1796906873850.jpg');
+export const PROFILE_PORTRAIT_IMAGE = assetUrl('/src/assets/images/mahin_profile_portrait_1796906874709.jpg');
+export const YOUTUBE_DOC_IMAGE = assetUrl('/src/assets/images/project_youtube_doc_1796906876755.jpg');
+export const COMMERCIAL_SPOT_IMAGE = assetUrl('/src/assets/images/project_commercial_spot_1796906875738.jpg');
+export const MOTION_GRAPHICS_IMAGE = assetUrl('/src/assets/images/project_motion_graphics_1796906878164.jpg');
+export const REEL_VERTICAL_IMAGE = assetUrl('/src/assets/images/project_reel_vertical_1796906877863.jpg');
 
 export const DEFAULT_PROFILE: Profile = {
   name: 'MAHIN',
@@ -55,8 +56,8 @@ export const DEFAULT_PROJECTS: Project[] = [
       'Commercial and motion-graphics promo edit for the SICIP skills training program at Saidpur Govt. Technical School & College — featuring kinetic Bengali typography, animated stipend counters, and crisp documentary pacing.',
     category: 'Commercial Videos',
     videoProvider: 'mp4',
-    videoUrl: '/assets/aistudio/latest_project_web.mp4',
-    thumbnailUrl: '/assets/aistudio/latest_project_poster.jpg',
+    videoUrl: assetUrl('/assets/aistudio/latest_project_web.mp4'),
+    thumbnailUrl: assetUrl('/assets/aistudio/latest_project_poster.jpg'),
     aspectRatio: '16:9',
     duration: '00:45',
     featured: true,

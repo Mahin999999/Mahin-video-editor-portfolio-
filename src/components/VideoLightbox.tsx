@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, ExternalLink, Film, X } from 'lucide-react';
 import { resolveVideoSource } from '../lib/video';
+import { assetUrl } from '../lib/assets';
 import { useLanguage } from '../context/LanguageContext';
 import type { AspectRatio, VideoProvider } from '../types/portfolio';
 
@@ -134,9 +135,9 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
                   onError={() => setLoading(false)}
                   className="w-full h-full object-contain bg-black"
                 >
-                  {parsed.embedUrl === '/assets/aistudio/latest_project_web.mp4' && (
+                  {parsed.embedUrl.endsWith('latest_project_web.mp4') && (
                     <source
-                      src="/assets/aistudio/latest_project_web.webm"
+                      src={assetUrl('/assets/aistudio/latest_project_web.webm')}
                       type="video/webm"
                     />
                   )}

@@ -23,8 +23,17 @@ import {
 import { fetchPublicPortfolioData } from './lib/firestoreData';
 import type { Profile, Project, SiteSettings, Skill } from './types/portfolio';
 
+function getBasePrefix(): string {
+  const base = import.meta.env.BASE_URL || '/';
+  if (base === './' || base === '.' || base === '/') return '';
+  return base.replace(/\/+$/, '');
+}
+
 function isAdminPath(): boolean {
-  return window.location.pathname.startsWith('/admin');
+  const prefix = getBasePrefix();
+  const path = window.location.pathname;
+  const rel = prefix && path.startsWith(prefix) ? path.slice(prefix.length) : path;
+  return rel === '/admin' || rel.startsWith('/admin/');
 }
 
 export default function App() {
@@ -58,8 +67,10 @@ export default function App() {
   }, []);
 
   const navigateTo = (path: '/' | '/admin') => {
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
+    const prefix = getBasePrefix();
+    const target = path === '/' ? `${prefix}/` || '/' : `${prefix}${path}`;
+    if (window.location.pathname !== target) {
+      window.history.pushState({}, '', target);
     }
     setRouteIsAdmin(path === '/admin');
     window.scrollTo({ top: 0, behavior: 'smooth' });

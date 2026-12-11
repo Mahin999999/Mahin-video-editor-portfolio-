@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Clapperboard, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
+import { HERO_BANNER_IMAGE } from '../lib/defaults';
 import type { Profile } from '../types/portfolio';
 import type { ActiveVideoItem } from './VideoLightbox';
 
@@ -62,8 +64,8 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
     !profile.heroBannerUrl ||
     profile.heroBannerUrl === '/src/assets/images/hero_center_banner_1796906873850.jpg' ||
     profile.heroBannerUrl === '/assets/aistudio/Picsart_26-12-10_19-36-31-322_017190d1.png'
-      ? '/assets/aistudio/Picsart_26-12-10_19-55-57-345_7dfe8012.png'
-      : profile.heroBannerUrl;
+      ? HERO_BANNER_IMAGE
+      : assetUrl(profile.heroBannerUrl);
 
   const hasRealShowreel =
     Boolean(profile.showreelUrl?.trim()) &&

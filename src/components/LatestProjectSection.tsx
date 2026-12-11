@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { AlertCircle, ExternalLink, Film, Pause, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { assetUrl } from '../lib/assets';
 import { COMMERCIAL_SPOT_IMAGE } from '../lib/defaults';
 import { resolveVideoSource } from '../lib/video';
 import type { Project } from '../types/portfolio';
@@ -34,8 +35,10 @@ export function LatestProjectSection({
     leadProject.videoProvider,
   );
   const isDirectVideo = resolvedLeadSource?.type === 'video';
-  const hasWebmSibling =
-    resolvedLeadSource?.embedUrl === '/assets/aistudio/latest_project_web.mp4';
+  const resolvedWebmUrl = assetUrl('/assets/aistudio/latest_project_web.webm');
+  const hasWebmSibling = Boolean(
+    resolvedLeadSource?.embedUrl.endsWith('latest_project_web.mp4'),
+  );
 
   const extraGeneralProjects = realProjects.filter(
     (p) =>
@@ -141,7 +144,7 @@ export function LatestProjectSection({
                   >
                     {hasWebmSibling && (
                       <source
-                        src="/assets/aistudio/latest_project_web.webm"
+                        src={resolvedWebmUrl}
                         type="video/webm"
                       />
                     )}

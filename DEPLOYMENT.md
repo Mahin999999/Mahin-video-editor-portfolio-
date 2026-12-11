@@ -29,10 +29,21 @@ npm start
 ```
 The Express server binds to `0.0.0.0:3000` (or `process.env.PORT`) and handles SPA routing for `/` and `/admin`.
 
+### Deploying to GitHub Pages
+> **Important:** GitHub Pages cannot run unbuilt `.tsx` source files directly from the root branch. Use the included GitHub Actions workflow instead:
+1. Push your repository to GitHub (`main` or `master` branch).
+2. Open your repository **Settings -> Pages**.
+3. Under **Build and deployment -> Source**, select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy-pages.yml` will automatically build `dist/` with the correct repository base path and publish the site.
+5. For `/admin` Google Sign-In on your `.github.io` URL, add your domain (e.g. `<username>.github.io`) in **Firebase Console -> Authentication -> Settings -> Authorized domains**.
+
+### Deploying to Vercel (via GitHub)
+1. Import your GitHub repository in Vercel (`vercel.json` is preconfigured for Vite + SPA routing).
+2. Add your deployed `.vercel.app` domain to **Firebase Console -> Authentication -> Settings -> Authorized domains** for `/admin` Google Sign-In.
+
 ## 5. Post-Deployment Verification Checklist
-- [ ] Visit `/` and confirm hero centerpiece banner, showreel modal, and all portfolio sections load cleanly.
+- [ ] Visit `/` and confirm hero centerpiece banner, inline Latest Project video, and all portfolio sections load cleanly.
 - [ ] Toggle `EN / বাংলা` in the navigation bar and verify instant bilingual switching across headings, buttons, form labels, and footer.
-- [ ] Filter projects across all 6 category tabs (`All Projects`, `YouTube Videos`, `Reels & Shorts`, `Cinematic Videos`, `Motion Graphics`, `Commercial Videos`).
 - [ ] Open `/admin` and sign in with `itzmahinbabu@gmail.com` via Google popup.
-- [ ] Click **Seed Starter Content** in Overview if Firestore is empty, then customize your Hero Banner URL, Profile Photo, Showreel URL, WhatsApp number, and real video projects.
 - [ ] Submit a test inquiry from the Contact form and verify it appears under `/admin` -> **Inquiries**.
+
