@@ -46,6 +46,21 @@ export async function fetchPublicPortfolioData(): Promise<{
     const profileSnap = await getDoc(doc(db, 'profile', 'main'));
     if (profileSnap.exists()) {
       profile = { ...DEFAULT_PROFILE, ...(profileSnap.data() as Profile) };
+      if (/intermediate/i.test(profile.bioEn)) {
+        profile.bioEn = DEFAULT_PROFILE.bioEn;
+      }
+      if (profile.bioBn.includes('ইন্টারমিডিয়েট') || profile.bioBn.includes('ইন্টারমিডিয়েট')) {
+        profile.bioBn = DEFAULT_PROFILE.bioBn;
+      }
+      if (/intermediate/i.test(profile.experienceLevel)) {
+        profile.experienceLevel = DEFAULT_PROFILE.experienceLevel;
+      }
+      if (
+        !profile.profilePhotoUrl ||
+        profile.profilePhotoUrl.includes('mahin_profile_portrait_1796906874709.jpg')
+      ) {
+        profile.profilePhotoUrl = DEFAULT_PROFILE.profilePhotoUrl;
+      }
       fromFirestore = true;
     }
   } catch (err) {
@@ -55,7 +70,24 @@ export async function fetchPublicPortfolioData(): Promise<{
   try {
     const settingsSnap = await getDoc(doc(db, 'settings', 'site'));
     if (settingsSnap.exists()) {
-      settings = { ...DEFAULT_SETTINGS, ...(settingsSnap.data() as SiteSettings) };
+      const remoteSettings = settingsSnap.data() as SiteSettings;
+      settings = { ...DEFAULT_SETTINGS, ...remoteSettings };
+      if (
+        !settings.whatsappNumber ||
+        settings.whatsappNumber.includes('01700000000') ||
+        settings.whatsappNumber.trim() === '01827006036'
+      ) {
+        settings.whatsappNumber = DEFAULT_SETTINGS.whatsappNumber;
+      }
+      if (!settings.facebookUrl || /^https?:\/\/(www\.)?facebook\.com\/?$/i.test(settings.facebookUrl)) {
+        settings.facebookUrl = DEFAULT_SETTINGS.facebookUrl;
+      }
+      if (!settings.youtubeUrl || /^https?:\/\/(www\.)?youtube\.com\/?$/i.test(settings.youtubeUrl)) {
+        settings.youtubeUrl = DEFAULT_SETTINGS.youtubeUrl;
+      }
+      if (!settings.instagramUrl || /^https?:\/\/(www\.)?instagram\.com\/?$/i.test(settings.instagramUrl)) {
+        settings.instagramUrl = DEFAULT_SETTINGS.instagramUrl;
+      }
     }
   } catch (err) {
     console.warn('Using default settings fallback:', err);

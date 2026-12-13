@@ -153,18 +153,6 @@ export function LatestProjectSection({
                       type="video/mp4"
                     />
                   </video>
-                  {!isPlaying && (
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleLeadPlayback()}
-                        aria-label={t.latest.watchVideo}
-                        className="pointer-events-auto group w-16 h-16 rounded-full bg-[#D4FF58] text-[#171525] flex items-center justify-center shadow-xl transition-transform duration-200 hover:scale-110 cursor-pointer"
-                      >
-                        <Play className="w-6 h-6 fill-current ml-0.5" />
-                      </button>
-                    </div>
-                  )}
                 </>
               )
             ) : iframeActive && resolvedLeadSource ? (

@@ -9,7 +9,7 @@ interface WhatsAppButtonProps {
 export function WhatsAppButton({ whatsappNumber }: WhatsAppButtonProps) {
   const href = buildWhatsAppUrl(
     whatsappNumber,
-    'Hello MAHIN! I visited your portfolio and would like to discuss a video editing project.',
+    'Hi Mahin, I want to discuss a video editing project.',
   );
 
   return (

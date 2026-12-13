@@ -7,9 +7,7 @@ import { Hero } from './components/Hero';
 import { LatestProjectSection } from './components/LatestProjectSection';
 import { YouTubeShowcase } from './components/YouTubeShowcase';
 import { ReelsShowcase } from './components/ReelsShowcase';
-import { MotionGraphicsSection } from './components/MotionGraphicsSection';
-import { AboutSection } from './components/AboutSection';
-import { SkillsSection } from './components/SkillsSection';
+import { ShowcaseBoxes } from './components/ShowcaseBoxes';
 import { ContactSection } from './components/ContactSection';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { Footer } from './components/Footer';
@@ -89,7 +87,7 @@ export default function App() {
           />
         ) : (
           <div className="min-h-screen bg-[#171525] text-white flex flex-col">
-            <Navbar onNavigateAdmin={() => navigateTo('/admin')} />
+            <Navbar />
 
             <main className="flex-1">
               <Hero profile={profile} onPlayShowreel={setActiveVideo} />
@@ -106,21 +104,12 @@ export default function App() {
                   projects={projects}
                   onSelectProject={setActiveVideo}
                 />
-                <MotionGraphicsSection
-                  projects={projects}
-                  onSelectProject={setActiveVideo}
-                />
               </div>
-              <AboutSection profile={profile} />
-              <SkillsSection skills={skills} />
+              <ShowcaseBoxes profile={profile} skills={skills} />
               <ContactSection settings={settings} />
             </main>
 
-            <Footer
-              profile={profile}
-              settings={settings}
-              onNavigateAdmin={() => navigateTo('/admin')}
-            />
+            <Footer profile={profile} />
 
             <WhatsAppButton whatsappNumber={settings.whatsappNumber} />
           </div>

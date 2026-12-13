@@ -28,6 +28,16 @@ export function isValidImageSrc(url: string): boolean {
 
 export function buildWhatsAppUrl(phoneNumber: string, prefillMessage: string): string {
   const digits = phoneNumber.replace(/[^\d]/g, '');
-  const safeDigits = digits.length >= 6 ? digits : '8801700000000';
+  const normalized = /^01\d{9}$/.test(digits) ? `88${digits}` : digits;
+  const safeDigits = normalized.length >= 6 ? normalized : '8801827006036';
   return `https://wa.me/${safeDigits}?text=${encodeURIComponent(prefillMessage)}`;
+}
+
+export function buildMailtoUrl(
+  email: string,
+  subject = 'Video Editing Project Inquiry',
+  body = 'Hi Mahin,\n\nI visited your portfolio and would like to discuss a video editing project.\n',
+): string {
+  const cleanEmail = email.trim() || 'itzmahinbabu@gmail.com';
+  return `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

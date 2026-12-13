@@ -50,7 +50,9 @@
   "motion": {
     "kicker": "Design & Rhythm",
     "title": "Motion Graphics & Animation",
-    "subtitle": "Kinetic typography, logo animations, clean transitions, and custom visual effects compositions."
+    "subtitle": "Kinetic typography, logo animations, clean transitions, and custom visual effects compositions.",
+    "seeMore": "About Motion",
+    "showLess": "Show Less"
   },
   "about": {
     "kicker": "About MAHIN",
@@ -59,7 +61,7 @@
     "philosophyLabel": "Creative Philosophy",
     "cta": "Start a Conversation",
     "showAbout": "About Me",
-    "hideAbout": "Hide About"
+    "hideAbout": "Show Less"
   },
   "skills": {
     "kicker": "Craft & Toolkit",
@@ -67,8 +69,18 @@
     "subtitle": "Core post-production disciplines and editing software used across daily client projects.",
     "disciplines": "Editing Disciplines",
     "software": "Software Stack",
-    "seeSkills": "See Skills",
-    "hideSkills": "Hide Skills"
+    "seeSkills": "See Skill",
+    "hideSkills": "Show Less"
+  },
+  "boxes": {
+    "kicker": "Studio Dossier",
+    "title": "Explore About, Skills & Motion",
+    "subtitle": "Tap any box to unpack its details — selecting another smoothly packs the open one back in.",
+    "aboutName": "About Me",
+    "skillsName": "Skills",
+    "motionName": "Motion Graphics",
+    "tapToOpen": "Tap to open",
+    "packBack": "Close"
   },
   "contact": {
     "kicker": "Start a Project",
@@ -92,7 +104,7 @@
       "descriptionPlaceholder": "Share your footage details, video length, reference style, or goals...",
       "submit": "Send Inquiry",
       "sending": "Sending...",
-      "successTitle": "Inquiry Sent Successfully",
+      "successTitle": "Message sent — I'll reply soon",
       "successBody": "Thank you for reaching out. MAHIN will review your project brief and reply shortly.",
       "validationName": "Please enter at least 2 characters for your full name.",
       "validationEmail": "Please enter a valid email address.",

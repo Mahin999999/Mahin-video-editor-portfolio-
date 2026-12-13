@@ -1,8 +1,20 @@
 import { useState } from 'react';
-import { CheckCircle2, Mail, MessageCircle, Send, Share2 } from 'lucide-react';
+import {
+  CheckCircle2,
+  Instagram,
+  Mail,
+  MessageCircle,
+  Send,
+  Share2,
+  Youtube,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { submitInquiryToFirestore } from '../lib/firestoreData';
-import { buildWhatsAppUrl, EMAIL_REGEX } from '../lib/validation';
+import {
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  EMAIL_REGEX,
+} from '../lib/validation';
 import type { SiteSettings } from '../types/portfolio';
 
 interface ContactSectionProps {
@@ -21,16 +33,19 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitFailed, setSubmitFailed] = useState(false);
   const [success, setSuccess] = useState(false);
 
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
-    'Hello MAHIN! I visited your portfolio and would like to discuss a video editing project.',
+    'Hi Mahin, I want to discuss a video editing project.',
   );
+  const mailtoHref = buildMailtoUrl(settings.contactEmail);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setSubmitFailed(false);
     setSuccess(false);
 
     if (fullName.trim().length < 2) {
@@ -52,23 +67,38 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
     setSubmitting(true);
     try {
-      const apiRes = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          projectType: projectType.trim(),
-          budgetRange: budgetRange.trim(),
-          preferredDeadline: preferredDeadline.trim(),
-          description: description.trim(),
-          companyWebsite,
-        }),
-      });
+      // Optional backend validation when running with Express server; skip cleanly on static hosts
+      try {
+        const apiRes = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: fullName.trim(),
+            email: email.trim(),
+            projectType: projectType.trim(),
+            budgetRange: budgetRange.trim(),
+            preferredDeadline: preferredDeadline.trim(),
+            description: description.trim(),
+            companyWebsite,
+          }),
+        });
 
-      const apiJson = (await apiRes.json()) as { ok?: boolean; error?: string };
-      if (!apiRes.ok || !apiJson.ok) {
-        throw new Error(apiJson.error || 'Could not validate inquiry.');
+        const contentType = apiRes.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const apiJson = (await apiRes.json()) as { ok?: boolean; error?: string };
+          if (!apiRes.ok || !apiJson.ok) {
+            throw new Error(apiJson.error || 'Could not validate inquiry.');
+          }
+        }
+      } catch (apiErr) {
+        if (
+          apiErr instanceof Error &&
+          apiErr.message &&
+          !apiErr.message.includes('Failed to fetch') &&
+          !apiErr.message.includes('JSON')
+        ) {
+          throw apiErr;
+        }
       }
 
       await submitInquiryToFirestore({
@@ -88,10 +118,11 @@ export function ContactSection({ settings }: ContactSectionProps) {
       setPreferredDeadline('');
       setDescription('');
     } catch (err) {
+      setSubmitFailed(true);
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : 'Failed to submit inquiry. Please try again.',
+          : 'Could not send your message right now. Please contact me directly via email or WhatsApp below.',
       );
     } finally {
       setSubmitting(false);
@@ -105,7 +136,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Left Conversion Column */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8 min-w-0">
           <div>
             <p className="text-xs sm:text-sm font-semibold text-[#D4FF58] mb-2">
               {t.contact.kicker}
@@ -126,49 +157,85 @@ export function ContactSection({ settings }: ContactSectionProps) {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-12 px-5 rounded-xl bg-[#D4FF58] text-[#171525] font-bold text-sm inline-flex items-center justify-between hover:brightness-95 transition"
+              className="min-h-12 px-5 py-2.5 rounded-xl bg-[#D4FF58] text-[#171525] font-bold text-sm inline-flex items-center justify-between gap-3 hover:brightness-95 transition"
             >
-              <span className="inline-flex items-center gap-2.5">
-                <MessageCircle className="w-5 h-5" />
-                <span>{t.contact.whatsappBtn}</span>
+              <span className="inline-flex items-center gap-2.5 min-w-0">
+                <MessageCircle className="w-5 h-5 shrink-0" />
+                <span className="truncate">{t.contact.whatsappBtn}</span>
               </span>
-              <span className="text-xs font-mono opacity-80">WhatsApp</span>
+              <span className="text-xs font-mono opacity-80 shrink-0">
+                {settings.whatsappNumber}
+              </span>
             </a>
 
             <a
-              href={`mailto:${settings.contactEmail}`}
-              className="h-12 px-5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between hover:border-[#9D70FF] transition"
+              href={mailtoHref}
+              className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#9D70FF] transition"
             >
-              <span className="inline-flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-2.5 shrink-0">
                 <Mail className="w-5 h-5 text-[#9D70FF]" />
                 <span>{t.contact.emailBtn}</span>
               </span>
-              <span className="text-xs text-[#A49FB8] truncate max-w-[160px]">
+              <span className="text-xs text-[#A49FB8] truncate min-w-0">
                 {settings.contactEmail}
               </span>
             </a>
 
-            <a
-              href={settings.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="h-12 px-5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between hover:border-[#FF704D] transition"
-            >
-              <span className="inline-flex items-center gap-2.5">
-                <Share2 className="w-5 h-5 text-[#FF704D]" />
-                <span>{t.contact.facebookBtn}</span>
-              </span>
-              <span className="text-xs text-[#A49FB8]">Facebook</span>
-            </a>
+            {settings.facebookUrl && (
+              <a
+                href={settings.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#FF704D] transition"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Share2 className="w-5 h-5 text-[#FF704D]" />
+                  <span>{t.contact.facebookBtn}</span>
+                </span>
+                <span className="text-xs text-[#A49FB8]">Facebook</span>
+              </a>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {settings.youtubeUrl && (
+                <a
+                  href={settings.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 px-4 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-between gap-2 hover:border-[#FF704D] transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Youtube className="w-4 h-4 text-[#FF704D]" />
+                    <span>YouTube</span>
+                  </span>
+                  <span className="text-xs text-[#A49FB8]">Channel</span>
+                </a>
+              )}
+
+              {settings.instagramUrl && (
+                <a
+                  href={settings.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 px-4 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-between gap-2 hover:border-[#9D70FF] transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Instagram className="w-4 h-4 text-[#9D70FF]" />
+                    <span>Instagram</span>
+                  </span>
+                  <span className="text-xs text-[#A49FB8]">Profile</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Right Inquiry Form */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 min-w-0">
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-2xl bg-[#1E1B30] border border-white/10 p-6 sm:p-8 space-y-5"
+            className="rounded-2xl bg-[#1E1B30] border border-white/10 p-5 sm:p-8 space-y-5"
           >
             {/* Hidden honeypot field for spam bots */}
             <div className="hidden" aria-hidden="true">
@@ -204,9 +271,29 @@ export function ContactSection({ settings }: ContactSectionProps) {
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-xl bg-[#FF704D]/15 border border-[#FF704D]/50 p-4 text-sm text-[#FFD2C6]"
+                className="rounded-xl bg-[#FF704D]/15 border border-[#FF704D]/50 p-4 text-sm text-[#FFD2C6] space-y-3"
               >
-                {errorMsg}
+                <p>{errorMsg}</p>
+                {submitFailed && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href={mailtoHref}
+                      className="h-9 px-4 rounded-lg bg-[#171525] border border-white/20 text-white text-xs font-semibold inline-flex items-center gap-2 hover:border-[#9D70FF] transition"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#9D70FF]" />
+                      <span>{t.contact.emailBtn}</span>
+                    </a>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-9 px-4 rounded-lg bg-[#D4FF58] text-[#171525] text-xs font-bold inline-flex items-center gap-2 hover:brightness-95 transition"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{t.contact.whatsappBtn}</span>
+                    </a>
+                  </div>
+                )}
               </div>
             )}
 
@@ -250,7 +337,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
                 <label
                   htmlFor="inquiry-type"

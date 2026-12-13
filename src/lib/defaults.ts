@@ -1,9 +1,13 @@
 import type { Profile, Project, SiteSettings, Skill } from '../types/portfolio';
 import { assetUrl } from './assets';
 
+export const BRAND_LOGO_IMAGE = assetUrl('/assets/aistudio/Picsart_26-12-13_10-57-15-457_17f17136.png');
 export const HERO_BANNER_IMAGE = assetUrl('/assets/aistudio/Picsart_26-12-10_19-55-57-345_7dfe8012.png');
+export const BOX_ABOUT_IMAGE = assetUrl('/assets/aistudio/file_00000000333c82118efe34d24925a8ff_ac454659.png');
+export const BOX_SKILLS_IMAGE = assetUrl('/assets/aistudio/Gemini_Generated_Image_rg2zqorg2zqorg2z_28db673a.png');
+export const BOX_MOTION_IMAGE = assetUrl('/assets/aistudio/Gemini_Generated_Image_d1kzugd1kzugd1kz_d71a2de8.png');
 export const SHOWREEL_POSTER_IMAGE = assetUrl('/src/assets/images/hero_center_banner_1796906873850.jpg');
-export const PROFILE_PORTRAIT_IMAGE = assetUrl('/src/assets/images/mahin_profile_portrait_1796906874709.jpg');
+export const PROFILE_PORTRAIT_IMAGE = assetUrl('/assets/aistudio/Picsart_26-12-13_11-29-58-393_9614a3f9.jpg');
 export const YOUTUBE_DOC_IMAGE = assetUrl('/src/assets/images/project_youtube_doc_1796906876755.jpg');
 export const COMMERCIAL_SPOT_IMAGE = assetUrl('/src/assets/images/project_commercial_spot_1796906875738.jpg');
 export const MOTION_GRAPHICS_IMAGE = assetUrl('/src/assets/images/project_motion_graphics_1796906878164.jpg');
@@ -14,9 +18,9 @@ export const DEFAULT_PROFILE: Profile = {
   title: 'Professional Video Editor',
   tagline: 'Turning raw footage into stories ✌️',
   bioEn:
-    "I'm MAHIN, an intermediate video editor who enjoys turning ideas and raw footage into compelling visual stories. I focus on creating engaging, polished, and meaningful video experiences for creators, brands, and storytellers across Bangladesh and internationally.",
+    "I'm MAHIN, a Professional Video Editor who enjoys turning ideas and raw footage into compelling visual stories. I focus on creating engaging, polished, and meaningful video experiences for creators, brands, and storytellers across Bangladesh and internationally.",
   bioBn:
-    'আমি মাহিন, একজন ইন্টারমিডিয়েট পেশাদার ভিডিও এডিটর। আমার ভালোলাগা হলো কাঁচা ফুটেজ ও আইডিয়াকে প্রাণবন্ত, পরিচ্ছন্ন এবং অর্থবহ ভিজ্যুয়াল গল্পে রূপান্তর করা। দেশি ও আন্তর্জাতিক ক্রিয়েটর এবং ব্র্যান্ডের জন্য দর্শক-আকর্ষী ভিডিও তৈরিতে আমি মনোযোগী।',
+    'আমি মাহিন, একজন পেশাদার ভিডিও এডিটর। আমার ভালোলাগা হলো কাঁচা ফুটেজ ও আইডিয়াকে প্রাণবন্ত, পরিচ্ছন্ন এবং অর্থবহ ভিজ্যুয়াল গল্পে রূপান্তর করা। দেশি ও আন্তর্জাতিক ক্রিয়েটর এবং ব্র্যান্ডের জন্য দর্শক-আকর্ষী ভিডিও তৈরিতে আমি মনোযোগী।',
   philosophyEn:
     'Every cut should earn its place on the timeline — balancing rhythm, sound texture, and emotion so the viewer stays locked in from frame one.',
   philosophyBn:
@@ -29,15 +33,15 @@ export const DEFAULT_PROFILE: Profile = {
   availabilityStatus: 'available',
   availabilityTextEn: 'Open for Freelance & Monthly Retainers',
   availabilityTextBn: 'ফ্রিল্যান্স ও মাসিক প্রজেক্টের জন্য প্রস্তুত',
-  experienceLevel: 'Intermediate · All-Round Video Editor',
+  experienceLevel: 'Professional Video Editor · Full-Spectrum Post-Production',
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  whatsappNumber: '+8801700000000',
+  whatsappNumber: '+8801827006036',
   contactEmail: 'itzmahinbabu@gmail.com',
-  facebookUrl: 'https://facebook.com',
-  youtubeUrl: 'https://youtube.com',
-  instagramUrl: 'https://instagram.com',
+  facebookUrl: 'https://www.facebook.com/share/1eGhT5AxhK/',
+  youtubeUrl: 'https://youtube.com/@islamicbangladash?si=Ny4_b4aggHG9CNEN',
+  instagramUrl: 'https://www.instagram.com/mahin_babu999?cnvx=MWw2M2R4eG9kMDNneg==',
   seoTitle: 'MAHIN | Professional Video Editor & Creative Storyteller',
   seoDescription:
     "Explore MAHIN's creative video editing portfolio. Discover YouTube editing, cinematic videos, reels, shorts, and motion graphics. Let's create something amazing.",
