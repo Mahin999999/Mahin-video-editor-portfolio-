@@ -5,7 +5,6 @@ import {
   Mail,
   MessageCircle,
   Send,
-  Share2,
   Youtube,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -186,10 +185,21 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 href={settings.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#FF704D] transition"
+                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#38BDF8] transition"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <Share2 className="w-5 h-5 text-[#FF704D]" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-[#38BDF8] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
                   <span>{t.contact.facebookBtn}</span>
                 </span>
                 <span className="text-xs text-[#A49FB8]">Facebook</span>
