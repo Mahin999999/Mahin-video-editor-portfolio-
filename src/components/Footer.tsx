@@ -16,7 +16,7 @@ export function Footer({ profile }: FooterProps) {
 
   return (
     <footer className="bg-[#12101D] py-6 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A49FB8]">
+      <div className="max-w-7xl mx-auto pr-16 sm:pr-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A49FB8]">
         <p>
           © {year} {profile.name}. All rights reserved.
         </p>

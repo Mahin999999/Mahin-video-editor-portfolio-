@@ -69,7 +69,7 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full bg-[#1E1B30] border border-white/15 rounded-2xl overflow-hidden shadow-2xl ${
+            className={`relative w-full max-h-[92dvh] flex flex-col bg-[#1E1B30] border border-white/15 rounded-2xl overflow-y-auto shadow-2xl ${
               isVertical ? 'max-w-sm' : 'max-w-5xl'
             }`}
           >

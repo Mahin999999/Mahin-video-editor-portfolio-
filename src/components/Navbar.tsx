@@ -59,7 +59,7 @@ export function Navbar() {
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center md:gap-5 lg:gap-7 text-sm font-medium text-[#C9C5D8]"
+          className="hidden md:flex items-center md:gap-4 lg:gap-7 text-sm font-medium text-[#C9C5D8]"
         >
           {navLinks.map((item) => (
             <a
@@ -73,12 +73,12 @@ export function Navbar() {
         </nav>
 
         {/* Zone 3: Language Switcher + Primary Hire Me Action + Mobile Toggle */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={toggleLang}
             aria-label="Switch language"
-            className="h-10 px-3 rounded-lg border border-white/15 bg-[#1E1B30] hover:border-[#9D70FF] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-10 px-2.5 sm:px-3 rounded-lg border border-white/15 bg-[#1E1B30] hover:border-[#9D70FF] text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5 text-[#9D70FF]" />
             <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
@@ -86,7 +86,7 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center justify-center h-10 px-5 rounded-lg bg-[#D4FF58] text-[#171525] text-xs sm:text-sm font-bold hover:brightness-95 transition-all whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center justify-center h-10 md:px-4 lg:px-5 rounded-lg bg-[#D4FF58] text-[#171525] text-xs sm:text-sm font-bold hover:brightness-95 transition-all whitespace-nowrap shrink-0"
           >
             {t.nav.hireMe}
           </a>

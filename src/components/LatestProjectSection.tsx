@@ -107,7 +107,7 @@ export function LatestProjectSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#1E1B30] border border-white/10 overflow-hidden p-4 sm:p-6 hover:border-[#D4FF58]/40 transition-colors"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center rounded-2xl bg-[#1E1B30] border border-white/10 overflow-hidden p-3.5 sm:p-6 lg:p-8 hover:border-[#D4FF58]/40 transition-colors"
         >
           <div className="lg:col-span-7 relative aspect-video w-full rounded-xl bg-black overflow-hidden">
             {isDirectVideo && resolvedLeadSource ? (

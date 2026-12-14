@@ -151,7 +151,7 @@ export function ShowcaseBoxes({ profile, skills }: ShowcaseBoxesProps) {
         <LayoutGroup>
           {!activeBox || !activeBoxMeta ? (
             /* Default Packed State: 2 compact boxes centered with ~1/3 of logo popping out above the top */
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-16 sm:gap-y-8 pt-12 sm:pt-14 max-w-lg mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-16 sm:gap-y-8 pt-12 sm:pt-14 max-w-xl mx-auto">
               {boxes.map((box, index) => (
                 <motion.button
                   key={box.id}
@@ -217,10 +217,10 @@ export function ShowcaseBoxes({ profile, skills }: ShowcaseBoxesProps) {
               ))}
             </div>
           ) : (
-            /* Unpacked State: Other two compact boxes glide left, clicked box goes up above its unpacked details */
+            /* Unpacked State: Other compact box glides left, clicked box goes up above its unpacked details */
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 items-start pt-8">
               {/* Left Rail: Other compact box docked to the left */}
-              <div className="md:col-span-3 grid grid-cols-1 gap-y-10 order-2 md:order-1 pt-6 md:pt-0 max-w-[230px] mx-auto w-full md:max-w-none">
+              <div className="md:col-span-4 lg:col-span-3 grid grid-cols-1 gap-y-10 order-2 md:order-1 pt-8 md:pt-0 max-w-[230px] mx-auto w-full md:max-w-none">
                 {inactiveBoxes.map((box) => (
                   <motion.button
                     key={box.id}
@@ -268,7 +268,7 @@ export function ShowcaseBoxes({ profile, skills }: ShowcaseBoxesProps) {
               </div>
 
               {/* Right/Main Stage: Active box smoothly rises to top & opens contents right below */}
-              <div className="md:col-span-9 order-1 md:order-2 space-y-4">
+              <div className="md:col-span-8 lg:col-span-9 order-1 md:order-2 space-y-4 min-w-0">
                 {/* Active Box Header — lifted smoothly above its details with 1/3 pop-out logo */}
                 <motion.button
                   key={activeBoxMeta.id}
@@ -279,7 +279,7 @@ export function ShowcaseBoxes({ profile, skills }: ShowcaseBoxesProps) {
                   aria-expanded={true}
                   aria-controls="dossier-panel"
                   transition={{ layout: layoutTransition }}
-                  className="group relative scroll-mt-24 w-full rounded-2xl border border-[#D4FF58] bg-[#231F3A] shadow-[0_16px_38px_rgba(212,255,88,0.14)] px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer overflow-visible"
+                  className="group relative scroll-mt-24 w-full rounded-2xl border border-[#D4FF58] bg-[#231F3A] shadow-[0_16px_38px_rgba(212,255,88,0.14)] px-4 sm:px-5 pb-3 pt-2 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 cursor-pointer overflow-visible"
                 >
                   <div
                     aria-hidden="true"

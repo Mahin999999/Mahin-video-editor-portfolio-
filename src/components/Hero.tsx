@@ -121,7 +121,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
       {/* Subtle studio ambient light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-[#9D70FF]/14 via-[#D4FF58]/6 to-transparent blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[900px] h-[360px] sm:h-[420px] bg-gradient-to-b from-[#9D70FF]/14 via-[#D4FF58]/6 to-transparent blur-3xl"
       />
 
       <div className="relative max-w-6xl mx-auto text-center">
@@ -144,7 +144,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
           </div>
           <h1
             style={{ textWrap: 'balance' }}
-            className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-5xl mx-auto leading-[1.1]"
+            className="font-display text-[1.75rem] sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold tracking-tight text-white max-w-5xl mx-auto leading-[1.12]"
           >
             {lang === 'bn' ? (
               t.hero.headline
@@ -162,7 +162,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
                     {/* Invisible width reservation spacer matching longest phrase */}
                     <span
                       aria-hidden="true"
-                      className="col-start-1 row-start-1 invisible pointer-events-none select-none sm:whitespace-nowrap"
+                      className="col-start-1 row-start-1 invisible pointer-events-none select-none md:whitespace-nowrap"
                     >
                       EMOTIONAL STORIES.
                     </span>
@@ -173,7 +173,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.22, ease: 'easeInOut' }}
-                        className={`col-start-1 row-start-1 inline-block bg-gradient-to-r ${activePhrase.gradient} bg-clip-text text-transparent sm:whitespace-nowrap`}
+                        className={`col-start-1 row-start-1 inline-block bg-gradient-to-r ${activePhrase.gradient} bg-clip-text text-transparent md:whitespace-nowrap`}
                       >
                         {activePhrase.text}.
                       </motion.span>
@@ -196,7 +196,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
             {/* Waving upward flare plumes & glowing particles behind the PNG (no clipping box border) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-16 -top-14 -bottom-6 z-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_52%,black_32%,transparent_95%)]"
+              className="pointer-events-none absolute -inset-x-4 sm:-inset-x-12 lg:-inset-x-16 -top-10 sm:-top-14 -bottom-6 z-0 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_52%,black_32%,transparent_95%)]"
             >
               {/* Soft upward flare ribbons */}
               {!shouldReduceMotion && (
@@ -278,12 +278,12 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
         </div>
 
         {/* Hero Action Buttons — immediately crisp and visible on load */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {hasRealShowreel && (
             <button
               type="button"
               onClick={openShowreel}
-              className="h-12 px-6 rounded-lg bg-[#D4FF58] text-[#171525] font-bold text-sm inline-flex items-center gap-2 hover:brightness-95 transition cursor-pointer whitespace-nowrap shrink-0"
+              className="h-11 sm:h-12 px-5 sm:px-6 rounded-lg bg-[#D4FF58] text-[#171525] font-bold text-sm inline-flex items-center justify-center gap-2 hover:brightness-95 transition cursor-pointer whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>{t.hero.playShowreel}</span>
@@ -292,7 +292,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
 
           <a
             href="#works"
-            className={`h-12 px-6 rounded-lg text-sm inline-flex items-center gap-2 transition whitespace-nowrap shrink-0 ${
+            className={`h-11 sm:h-12 px-5 sm:px-6 rounded-lg text-sm inline-flex items-center justify-center gap-2 transition whitespace-nowrap shrink-0 ${
               hasRealShowreel
                 ? 'bg-[#1E1B30] border border-white/15 text-white font-semibold hover:border-[#9D70FF]'
                 : 'bg-[#D4FF58] text-[#171525] font-bold hover:brightness-95'
@@ -304,7 +304,7 @@ export function Hero({ profile, onPlayShowreel }: HeroProps) {
 
           <a
             href="#contact"
-            className="h-12 px-6 rounded-lg border border-white/15 text-[#C9C5D8] font-semibold text-sm inline-flex items-center gap-2 hover:text-white hover:border-white/35 transition whitespace-nowrap shrink-0"
+            className="h-11 sm:h-12 px-5 sm:px-6 rounded-lg border border-white/15 text-[#C9C5D8] font-semibold text-sm inline-flex items-center justify-center gap-2 hover:text-white hover:border-white/35 transition whitespace-nowrap shrink-0"
           >
             <span>{t.hero.hireMe}</span>
           </a>

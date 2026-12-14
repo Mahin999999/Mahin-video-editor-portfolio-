@@ -156,26 +156,26 @@ export function ContactSection({ settings }: ContactSectionProps) {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-12 px-5 py-2.5 rounded-xl bg-[#D4FF58] text-[#171525] font-bold text-sm inline-flex items-center justify-between gap-3 hover:brightness-95 transition"
+              className="min-h-12 px-4 sm:px-5 py-2.5 rounded-xl bg-[#D4FF58] text-[#171525] font-bold text-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1 hover:brightness-95 transition"
             >
               <span className="inline-flex items-center gap-2.5 min-w-0">
                 <MessageCircle className="w-5 h-5 shrink-0" />
-                <span className="truncate">{t.contact.whatsappBtn}</span>
+                <span>{t.contact.whatsappBtn}</span>
               </span>
-              <span className="text-xs font-mono opacity-80 shrink-0">
+              <span className="text-[11px] sm:text-xs font-mono opacity-80 shrink-0">
                 {settings.whatsappNumber}
               </span>
             </a>
 
             <a
               href={mailtoHref}
-              className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#9D70FF] transition"
+              className="min-h-12 px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1 hover:border-[#9D70FF] transition"
             >
               <span className="inline-flex items-center gap-2.5 shrink-0">
                 <Mail className="w-5 h-5 text-[#9D70FF]" />
                 <span>{t.contact.emailBtn}</span>
               </span>
-              <span className="text-xs text-[#A49FB8] truncate min-w-0">
+              <span className="text-[11px] sm:text-xs text-[#A49FB8] break-all sm:truncate min-w-0">
                 {settings.contactEmail}
               </span>
             </a>
@@ -185,7 +185,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 href={settings.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-between gap-3 hover:border-[#38BDF8] transition"
+                className="min-h-12 px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E1B30] border border-white/15 text-white font-semibold text-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1 hover:border-[#38BDF8] transition"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <svg
@@ -202,7 +202,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                   </svg>
                   <span>{t.contact.facebookBtn}</span>
                 </span>
-                <span className="text-xs text-[#A49FB8]">Facebook</span>
+                <span className="text-[11px] sm:text-xs text-[#A49FB8]">Facebook</span>
               </a>
             )}
 
@@ -347,7 +347,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <div>
                 <label
                   htmlFor="inquiry-type"
