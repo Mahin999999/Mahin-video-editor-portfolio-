@@ -38,6 +38,7 @@ export function buildMailtoUrl(
   subject = 'Video Editing Project Inquiry',
   body = 'Hi Mahin,\n\nI visited your portfolio and would like to discuss a video editing project.\n',
 ): string {
-  const cleanEmail = email.trim() || 'itzmahinbabu@gmail.com';
+  const trimmed = email.trim();
+  const cleanEmail = EMAIL_REGEX.test(trimmed) ? trimmed : 'itzmahinbabu@gmail.com';
   return `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

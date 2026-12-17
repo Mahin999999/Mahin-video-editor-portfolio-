@@ -33,61 +33,160 @@ export function ContactSection({ settings }: ContactSectionProps) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitFailed, setSubmitFailed] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [deliveryState, setDeliveryState] = useState<
+    'idle' | 'sent' | 'needs_activation' | 'saved_only'
+  >('idle');
+  const [lastBrief, setLastBrief] = useState<{
+    fullName: string;
+    email: string;
+    projectType: string;
+    budgetRange: string;
+    preferredDeadline: string;
+    description: string;
+  } | null>(null);
+
+  const notifyEmail = EMAIL_REGEX.test(settings.contactEmail.trim())
+    ? settings.contactEmail.trim()
+    : 'itzmahinbabu@gmail.com';
 
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
-    'Hi Mahin, I want to discuss a video editing project.',
+    lastBrief
+      ? `Hi Mahin, I'm ${lastBrief.fullName} (${lastBrief.email}). Project: ${lastBrief.projectType}. ${lastBrief.description}`
+      : 'Hi Mahin, I want to discuss a video editing project.',
   );
-  const mailtoHref = buildMailtoUrl(settings.contactEmail);
+  const mailtoHref = lastBrief
+    ? buildMailtoUrl(
+        notifyEmail,
+        `New Video Editing Inquiry: ${lastBrief.projectType} — ${lastBrief.fullName}`,
+        [
+          `Name: ${lastBrief.fullName}`,
+          `Email: ${lastBrief.email}`,
+          `Project Type: ${lastBrief.projectType}`,
+          `Budget Range: ${lastBrief.budgetRange || 'Not specified'}`,
+          `Preferred Deadline: ${lastBrief.preferredDeadline || 'Flexible'}`,
+          ``,
+          `Project Description:`,
+          lastBrief.description,
+        ].join('\n'),
+      )
+    : buildMailtoUrl(notifyEmail);
+
+  const sendViaFormSubmitBrowser = async (brief: {
+    fullName: string;
+    email: string;
+    projectType: string;
+    budgetRange: string;
+    preferredDeadline: string;
+    description: string;
+  }): Promise<{ emailSent: boolean; needsActivation: boolean }> => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 9000);
+    try {
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            name: brief.fullName,
+            email: brief.email,
+            _replyto: brief.email,
+            _subject: `New Video Editing Inquiry: ${brief.projectType} — ${brief.fullName}`,
+            _template: 'table',
+            _captcha: 'false',
+            'Project Type': brief.projectType,
+            'Budget Range': brief.budgetRange || 'Not specified',
+            'Preferred Deadline': brief.preferredDeadline || 'Flexible',
+            Message: brief.description,
+          }),
+        },
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: boolean | string;
+        message?: string;
+      };
+      if (res.ok && (data.success === true || data.success === 'true')) {
+        return { emailSent: true, needsActivation: false };
+      }
+      if (typeof data.message === 'string' && /activat/i.test(data.message)) {
+        return { emailSent: false, needsActivation: true };
+      }
+    } catch {
+      // Ignore network/abort errors; handled by caller
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+    return { emailSent: false, needsActivation: false };
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setSubmitFailed(false);
-    setSuccess(false);
+    setDeliveryState('idle');
 
-    if (fullName.trim().length < 2) {
+    const draft = {
+      fullName: fullName.trim(),
+      email: email.trim(),
+      projectType: projectType.trim(),
+      budgetRange: budgetRange.trim(),
+      preferredDeadline: preferredDeadline.trim(),
+      description: description.trim(),
+    };
+
+    if (draft.fullName.length < 2) {
       setErrorMsg(t.contact.form.validationName);
       return;
     }
-    if (!EMAIL_REGEX.test(email.trim())) {
+    if (!EMAIL_REGEX.test(draft.email)) {
       setErrorMsg(t.contact.form.validationEmail);
       return;
     }
-    if (!projectType.trim()) {
+    if (!draft.projectType) {
       setErrorMsg(t.contact.form.validationType);
       return;
     }
-    if (description.trim().length < 10) {
+    if (draft.description.length < 10) {
       setErrorMsg(t.contact.form.validationDescription);
       return;
     }
 
+    setLastBrief(draft);
     setSubmitting(true);
     try {
-      // Optional backend validation when running with Express server; skip cleanly on static hosts
+      let emailSent = false;
+      let needsActivation = false;
+      let savedToFirestore = false;
+
+      // 1. Optional Express backend endpoint (SMTP / Resend / FormSubmit)
       try {
         const apiRes = await fetch('/api/inquiries', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            fullName: fullName.trim(),
-            email: email.trim(),
-            projectType: projectType.trim(),
-            budgetRange: budgetRange.trim(),
-            preferredDeadline: preferredDeadline.trim(),
-            description: description.trim(),
+            ...draft,
             companyWebsite,
           }),
         });
 
         const contentType = apiRes.headers.get('content-type') || '';
         if (contentType.includes('application/json')) {
-          const apiJson = (await apiRes.json()) as { ok?: boolean; error?: string };
+          const apiJson = (await apiRes.json()) as {
+            ok?: boolean;
+            emailSent?: boolean;
+            needsActivation?: boolean;
+            error?: string;
+          };
           if (!apiRes.ok || !apiJson.ok) {
             throw new Error(apiJson.error || 'Could not validate inquiry.');
           }
+          emailSent = Boolean(apiJson.emailSent);
+          needsActivation = Boolean(apiJson.needsActivation);
         }
       } catch (apiErr) {
         if (
@@ -100,16 +199,35 @@ export function ContactSection({ settings }: ContactSectionProps) {
         }
       }
 
-      await submitInquiryToFirestore({
-        fullName: fullName.trim(),
-        email: email.trim(),
-        projectType: projectType.trim(),
-        budgetRange: budgetRange.trim(),
-        preferredDeadline: preferredDeadline.trim(),
-        description: description.trim(),
-      });
+      // 2. Save inquiry in Firestore studio dashboard
+      try {
+        await submitInquiryToFirestore(draft);
+        savedToFirestore = true;
+      } catch (firestoreErr) {
+        console.warn('Firestore inquiry save error:', firestoreErr);
+      }
 
-      setSuccess(true);
+      // 3. Static-host / browser relay fallback if server did not already send email
+      if (!emailSent && !needsActivation) {
+        const browserRelay = await sendViaFormSubmitBrowser(draft);
+        emailSent = browserRelay.emailSent;
+        needsActivation = browserRelay.needsActivation;
+      }
+
+      if (!emailSent && !needsActivation && !savedToFirestore) {
+        throw new Error(
+          'Could not send your message right now. Please contact me directly via email or WhatsApp below.',
+        );
+      }
+
+      if (emailSent) {
+        setDeliveryState('sent');
+      } else if (needsActivation) {
+        setDeliveryState('needs_activation');
+      } else {
+        setDeliveryState('saved_only');
+      }
+
       setFullName('');
       setEmail('');
       setProjectType('');
@@ -261,7 +379,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               />
             </div>
 
-            {success && (
+            {deliveryState === 'sent' && (
               <div
                 role="status"
                 className="rounded-xl bg-[#D4FF58]/10 border border-[#D4FF58]/40 p-4 flex items-start gap-3"
@@ -274,6 +392,47 @@ export function ContactSection({ settings }: ContactSectionProps) {
                   <p className="text-xs text-[#E5E2F0] mt-1">
                     {t.contact.form.successBody}
                   </p>
+                </div>
+              </div>
+            )}
+
+            {(deliveryState === 'needs_activation' || deliveryState === 'saved_only') && (
+              <div
+                role="status"
+                className="rounded-xl bg-[#9D70FF]/15 border border-[#9D70FF]/45 p-4 space-y-3"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#D4FF58] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-bold text-white">
+                      {deliveryState === 'needs_activation'
+                        ? t.contact.form.activationTitle
+                        : t.contact.form.savedFallbackTitle}
+                    </p>
+                    <p className="text-xs text-[#E5E2F0] mt-1 leading-relaxed">
+                      {deliveryState === 'needs_activation'
+                        ? t.contact.form.activationBody
+                        : t.contact.form.savedFallbackBody}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pl-8">
+                  <a
+                    href={mailtoHref}
+                    className="h-9 px-4 rounded-lg bg-[#171525] border border-white/20 text-white text-xs font-semibold inline-flex items-center gap-2 hover:border-[#9D70FF] transition"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#9D70FF]" />
+                    <span>{t.contact.form.openEmailApp}</span>
+                  </a>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-9 px-4 rounded-lg bg-[#D4FF58] text-[#171525] text-xs font-bold inline-flex items-center gap-2 hover:brightness-95 transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>{t.contact.whatsappBtn}</span>
+                  </a>
                 </div>
               </div>
             )}
