@@ -38,6 +38,25 @@ function sanitizeText(value: unknown, maxLen: number): string {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type EmailProvider = 'smtp' | 'resend' | 'web3forms' | 'formspree' | 'formsubmit' | 'none';
+
+function getValidFormspreeEndpoint(raw: string | undefined): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const parsed = new URL(raw.trim());
+    if (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'formspree.io' &&
+      /^\/f\/[a-zA-Z0-9_-]{4,32}\/?$/.test(parsed.pathname)
+    ) {
+      return `https://formspree.io${parsed.pathname.replace(/\/$/, '')}`;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 async function sendInquiryNotificationEmail(
   payload: {
     fullName: string;
@@ -48,7 +67,12 @@ async function sendInquiryNotificationEmail(
     preferredDeadline: string;
   },
   originHeader?: string,
-): Promise<{ emailSent: boolean; needsActivation: boolean }> {
+): Promise<{
+  emailSent: boolean;
+  needsActivation: boolean;
+  provider: EmailProvider;
+  emailConfigured: boolean;
+}> {
   const rawNotify = process.env.CONTACT_NOTIFY_EMAIL || 'itzmahinbabu@gmail.com';
   const toEmail = EMAIL_REGEX.test(rawNotify.trim())
     ? rawNotify.trim()
@@ -68,59 +92,149 @@ async function sendInquiryNotificationEmail(
     payload.description,
   ].join('\n');
 
-  // 1. Primary path: configured SMTP (e.g., Gmail App Password)
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS;
-  const fromEmail = process.env.SMTP_FROM || user || 'noreply@mahin-portfolio.local';
+  const fromEmail = process.env.SMTP_FROM?.trim() || user || 'noreply@mahin-portfolio.local';
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  const formspreeEndpoint = getValidFormspreeEndpoint(process.env.FORMSPREE_ENDPOINT);
 
+  const emailConfigured = Boolean(
+    (host && user && pass) || resendApiKey || web3FormsKey || formspreeEndpoint,
+  );
+
+  // 1. Primary path: configured SMTP (e.g., Gmail App Password)
   if (host && user && pass) {
-    const port = Number(process.env.SMTP_PORT || 587);
-    const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+    try {
+      const port = Number(process.env.SMTP_PORT || 587);
+      const secure = process.env.SMTP_SECURE === 'true' || port === 465;
 
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure,
-      auth: { user, pass },
-    });
+      const transporter = nodemailer.createTransport({
+        host,
+        port,
+        secure,
+        auth: { user, pass },
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
+      });
 
-    await transporter.sendMail({
-      from: fromEmail,
-      to: toEmail,
-      replyTo: payload.email,
-      subject,
-      text: textBody,
-    });
-
-    return { emailSent: true, needsActivation: false };
-  }
-
-  // 2. Secondary server-side path: optional Resend API key
-  const resendApiKey = process.env.RESEND_API_KEY;
-  if (resendApiKey) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: process.env.SMTP_FROM || 'MAHIN Portfolio <onboarding@resend.dev>',
-        to: [toEmail],
-        reply_to: payload.email,
+      await transporter.sendMail({
+        from: fromEmail,
+        to: toEmail,
+        replyTo: payload.email,
         subject,
         text: textBody,
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
+      });
 
-    if (res.ok) {
-      return { emailSent: true, needsActivation: false };
+      return { emailSent: true, needsActivation: false, provider: 'smtp', emailConfigured: true };
+    } catch (err) {
+      console.error('SMTP delivery failed:', err instanceof Error ? err.message : 'unknown error');
     }
   }
 
-  // 3. Zero-config HTTPS relay fallback via FormSubmit (destination strictly pinned to toEmail)
+  // 2. Secondary path: Resend API
+  if (resendApiKey) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.SMTP_FROM?.trim() || 'MAHIN Portfolio <onboarding@resend.dev>',
+          to: [toEmail],
+          reply_to: payload.email,
+          subject,
+          text: textBody,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (res.ok) {
+        return { emailSent: true, needsActivation: false, provider: 'resend', emailConfigured: true };
+      }
+      console.error('Resend API delivery failed with status:', res.status);
+    } catch (err) {
+      console.error('Resend API error:', err instanceof Error ? err.message : 'unknown error');
+    }
+  }
+
+  // 3. Tertiary path: Web3Forms API
+  if (web3FormsKey) {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject,
+          from_name: payload.fullName,
+          email: payload.email,
+          replyto: payload.email,
+          project_type: payload.projectType,
+          budget_range: payload.budgetRange || 'Not specified',
+          preferred_deadline: payload.preferredDeadline || 'Flexible',
+          message: payload.description,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (res.ok && data.success === true) {
+        return {
+          emailSent: true,
+          needsActivation: false,
+          provider: 'web3forms',
+          emailConfigured: true,
+        };
+      }
+      console.error('Web3Forms delivery failed with status:', res.status);
+    } catch (err) {
+      console.error('Web3Forms error:', err instanceof Error ? err.message : 'unknown error');
+    }
+  }
+
+  // 4. Fourth path: Formspree endpoint (strictly allowlisted to https://formspree.io/f/*)
+  if (formspreeEndpoint) {
+    try {
+      const res = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: payload.fullName,
+          email: payload.email,
+          _replyto: payload.email,
+          _subject: subject,
+          projectType: payload.projectType,
+          budgetRange: payload.budgetRange || 'Not specified',
+          preferredDeadline: payload.preferredDeadline || 'Flexible',
+          message: payload.description,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        return {
+          emailSent: true,
+          needsActivation: false,
+          provider: 'formspree',
+          emailConfigured: true,
+        };
+      }
+      console.error('Formspree delivery failed with status:', res.status);
+    } catch (err) {
+      console.error('Formspree error:', err instanceof Error ? err.message : 'unknown error');
+    }
+  }
+
+  // 5. Best-effort zero-config HTTPS relay fallback via FormSubmit (short timeout so UI stays responsive)
   try {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -148,7 +262,7 @@ async function sendInquiryNotificationEmail(
           'Preferred Deadline': payload.preferredDeadline || 'Flexible',
           Message: payload.description,
         }),
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(5000),
       },
     );
 
@@ -158,16 +272,35 @@ async function sendInquiryNotificationEmail(
     };
 
     if (fsRes.ok && (data.success === true || data.success === 'true')) {
-      return { emailSent: true, needsActivation: false };
+      return {
+        emailSent: true,
+        needsActivation: false,
+        provider: 'formsubmit',
+        emailConfigured,
+      };
     }
     if (typeof data.message === 'string' && /activat/i.test(data.message)) {
-      return { emailSent: false, needsActivation: true };
+      return {
+        emailSent: false,
+        needsActivation: true,
+        provider: 'formsubmit',
+        emailConfigured,
+      };
     }
+    console.warn('FormSubmit relay returned non-success status:', fsRes.status);
   } catch (relayErr) {
-    console.warn('FormSubmit relay attempt failed:', relayErr);
+    console.warn(
+      'FormSubmit relay unavailable:',
+      relayErr instanceof Error ? relayErr.message : 'timeout',
+    );
   }
 
-  return { emailSent: false, needsActivation: false };
+  return {
+    emailSent: false,
+    needsActivation: false,
+    provider: 'none',
+    emailConfigured,
+  };
 }
 
 async function startServer() {
@@ -232,6 +365,8 @@ async function startServer() {
 
       let emailSent = false;
       let needsActivation = false;
+      let provider: EmailProvider = 'none';
+      let emailConfigured = false;
       try {
         const result = await sendInquiryNotificationEmail(
           {
@@ -246,14 +381,22 @@ async function startServer() {
         );
         emailSent = result.emailSent;
         needsActivation = result.needsActivation;
+        provider = result.provider;
+        emailConfigured = result.emailConfigured;
       } catch (mailError) {
-        console.error('Inquiry email notification error:', mailError);
+        console.error(
+          'Inquiry email notification error:',
+          mailError instanceof Error ? mailError.message : 'unknown error',
+        );
       }
 
       res.json({
         ok: true,
+        serverHandled: true,
         emailSent,
         needsActivation,
+        provider,
+        emailConfigured,
         sanitized: {
           fullName,
           email,

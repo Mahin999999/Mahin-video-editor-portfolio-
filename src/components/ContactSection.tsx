@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import {
+  Check,
   CheckCircle2,
+  Copy,
   Instagram,
   Mail,
   MessageCircle,
@@ -36,6 +38,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
   const [deliveryState, setDeliveryState] = useState<
     'idle' | 'sent' | 'needs_activation' | 'saved_only'
   >('idle');
+  const [copiedBrief, setCopiedBrief] = useState(false);
   const [lastBrief, setLastBrief] = useState<{
     fullName: string;
     email: string;
@@ -55,22 +58,37 @@ export function ContactSection({ settings }: ContactSectionProps) {
       ? `Hi Mahin, I'm ${lastBrief.fullName} (${lastBrief.email}). Project: ${lastBrief.projectType}. ${lastBrief.description}`
       : 'Hi Mahin, I want to discuss a video editing project.',
   );
+  const formattedBriefText = lastBrief
+    ? [
+        `Name: ${lastBrief.fullName}`,
+        `Email: ${lastBrief.email}`,
+        `Project Type: ${lastBrief.projectType}`,
+        `Budget Range: ${lastBrief.budgetRange || 'Not specified'}`,
+        `Preferred Deadline: ${lastBrief.preferredDeadline || 'Flexible'}`,
+        ``,
+        `Project Description:`,
+        lastBrief.description,
+      ].join('\n')
+    : '';
+
   const mailtoHref = lastBrief
     ? buildMailtoUrl(
         notifyEmail,
         `New Video Editing Inquiry: ${lastBrief.projectType} — ${lastBrief.fullName}`,
-        [
-          `Name: ${lastBrief.fullName}`,
-          `Email: ${lastBrief.email}`,
-          `Project Type: ${lastBrief.projectType}`,
-          `Budget Range: ${lastBrief.budgetRange || 'Not specified'}`,
-          `Preferred Deadline: ${lastBrief.preferredDeadline || 'Flexible'}`,
-          ``,
-          `Project Description:`,
-          lastBrief.description,
-        ].join('\n'),
+        formattedBriefText,
       )
     : buildMailtoUrl(notifyEmail);
+
+  const handleCopyBrief = async () => {
+    if (!formattedBriefText) return;
+    try {
+      await navigator.clipboard.writeText(formattedBriefText);
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2500);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const sendViaFormSubmitBrowser = async (brief: {
     fullName: string;
@@ -81,7 +99,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
     description: string;
   }): Promise<{ emailSent: boolean; needsActivation: boolean }> => {
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 9000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 6000);
     try {
       const res = await fetch(
         `https://formsubmit.co/ajax/${encodeURIComponent(notifyEmail)}`,
@@ -157,13 +175,15 @@ export function ContactSection({ settings }: ContactSectionProps) {
     }
 
     setLastBrief(draft);
+    setCopiedBrief(false);
     setSubmitting(true);
     try {
       let emailSent = false;
       let needsActivation = false;
+      let serverHandled = false;
       let savedToFirestore = false;
 
-      // 1. Optional Express backend endpoint (SMTP / Resend / FormSubmit)
+      // 1. Optional Express backend endpoint (SMTP / Resend / Web3Forms / Formspree / FormSubmit)
       try {
         const apiRes = await fetch('/api/inquiries', {
           method: 'POST',
@@ -178,6 +198,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
         if (contentType.includes('application/json')) {
           const apiJson = (await apiRes.json()) as {
             ok?: boolean;
+            serverHandled?: boolean;
             emailSent?: boolean;
             needsActivation?: boolean;
             error?: string;
@@ -185,6 +206,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
           if (!apiRes.ok || !apiJson.ok) {
             throw new Error(apiJson.error || 'Could not validate inquiry.');
           }
+          serverHandled = Boolean(apiJson.serverHandled);
           emailSent = Boolean(apiJson.emailSent);
           needsActivation = Boolean(apiJson.needsActivation);
         }
@@ -207,8 +229,8 @@ export function ContactSection({ settings }: ContactSectionProps) {
         console.warn('Firestore inquiry save error:', firestoreErr);
       }
 
-      // 3. Static-host / browser relay fallback if server did not already send email
-      if (!emailSent && !needsActivation) {
+      // 3. Static-host browser relay fallback ONLY when no Express backend handled email delivery
+      if (!serverHandled && !emailSent && !needsActivation) {
         const browserRelay = await sendViaFormSubmitBrowser(draft);
         emailSent = browserRelay.emailSent;
         needsActivation = browserRelay.needsActivation;
@@ -416,7 +438,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 pl-8">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 sm:pl-8">
                   <a
                     href={mailtoHref}
                     className="h-9 px-4 rounded-lg bg-[#171525] border border-white/20 text-white text-xs font-semibold inline-flex items-center gap-2 hover:border-[#9D70FF] transition"
@@ -433,6 +455,25 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>{t.contact.whatsappBtn}</span>
                   </a>
+                  {formattedBriefText && (
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyBrief()}
+                      className="h-9 px-3.5 rounded-lg bg-white/5 border border-white/15 text-[#E5E2F0] text-xs font-semibold inline-flex items-center gap-1.5 hover:border-white/35 transition cursor-pointer"
+                    >
+                      {copiedBrief ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#D4FF58]" />
+                          <span>{t.contact.form.copied}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#9D70FF]" />
+                          <span>{t.contact.form.copyMessage}</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
               </div>
             )}
