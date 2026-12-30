@@ -7,6 +7,7 @@ import { Hero } from './components/Hero';
 import { LatestProjectSection } from './components/LatestProjectSection';
 import { YouTubeShowcase } from './components/YouTubeShowcase';
 import { ReelsShowcase } from './components/ReelsShowcase';
+import { AudioShowcase } from './components/AudioShowcase';
 import { ShowcaseBoxes } from './components/ShowcaseBoxes';
 import { ContactSection } from './components/ContactSection';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -104,6 +105,7 @@ export default function App() {
                   projects={projects}
                   onSelectProject={setActiveVideo}
                 />
+                <AudioShowcase />
               </div>
               <ShowcaseBoxes profile={profile} skills={skills} />
               <ContactSection settings={settings} />
