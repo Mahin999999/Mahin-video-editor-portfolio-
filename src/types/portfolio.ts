@@ -14,8 +14,10 @@ export type InquiryStatus = 'new' | 'read' | 'replied' | 'archived';
 export interface Project {
   id: string;
   title: string;
+  titleBn?: string;
   slug: string;
   description: string;
+  descriptionBn?: string;
   category: ProjectCategory;
   videoProvider: VideoProvider;
   videoUrl: string;

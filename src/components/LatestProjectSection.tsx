@@ -17,7 +17,7 @@ export function LatestProjectSection({
   projects,
   onSelectProject,
 }: LatestProjectSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
@@ -29,6 +29,9 @@ export function LatestProjectSection({
 
   const leadProject =
     realProjects.find((p) => p.featured) ?? realProjects[0];
+
+  const leadTitle = lang === 'bn' && leadProject.titleBn ? leadProject.titleBn : leadProject.title;
+  const leadDescription = lang === 'bn' && leadProject.descriptionBn ? leadProject.descriptionBn : leadProject.description;
 
   const resolvedLeadSource = resolveVideoSource(
     assetUrl(leadProject.videoUrl),
@@ -217,12 +220,12 @@ export function LatestProjectSection({
             </div>
 
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-              {leadProject.title}
+              {leadTitle}
             </h3>
 
-            {leadProject.description && (
+            {leadDescription && (
               <p className="text-sm sm:text-base text-[#C9C5D8] leading-relaxed">
-                {leadProject.description}
+                {leadDescription}
               </p>
             )}
 

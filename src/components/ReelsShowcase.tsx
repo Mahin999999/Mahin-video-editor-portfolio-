@@ -15,7 +15,7 @@ export function ReelsShowcase({
   projects,
   onSelectProject,
 }: ReelsShowcaseProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [broken, setBroken] = useState<Record<string, boolean>>({});
 
   const reelProjects = projects.filter(
@@ -44,10 +44,12 @@ export function ReelsShowcase({
           </p>
         </div>
 
-        {/* 9:16 Vertical Gallery: balanced split spotlight for a single reel, responsive multi-column grid for multiple reels */}
         {reelProjects.length === 1 ? (
           (() => {
             const reel = reelProjects[0];
+            const displayTitle = lang === 'bn' && reel.titleBn ? reel.titleBn : reel.title;
+            const displayDesc = lang === 'bn' && reel.descriptionBn ? reel.descriptionBn : reel.description;
+
             return (
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -61,8 +63,8 @@ export function ReelsShowcase({
                     type="button"
                     onClick={() =>
                       onSelectProject({
-                        title: reel.title,
-                        description: reel.description,
+                        title: displayTitle,
+                        description: displayDesc,
                         category: reel.category,
                         duration: reel.duration,
                         videoUrl: reel.videoUrl,
@@ -76,7 +78,7 @@ export function ReelsShowcase({
                     {!broken[reel.id] && reel.thumbnailUrl ? (
                       <img
                         src={assetUrl(reel.thumbnailUrl)}
-                        alt={reel.title}
+                        alt={displayTitle}
                         loading="lazy"
                         referrerPolicy="no-referrer"
                         onError={() =>
@@ -114,11 +116,11 @@ export function ReelsShowcase({
                     )}
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-                    {reel.title}
+                    {displayTitle}
                   </h3>
-                  {reel.description && (
+                  {displayDesc && (
                     <p className="text-sm sm:text-base text-[#C9C5D8] leading-relaxed">
-                      {reel.description}
+                      {displayDesc}
                     </p>
                   )}
                   <div className="pt-1 flex justify-center md:justify-start">
@@ -126,8 +128,8 @@ export function ReelsShowcase({
                       type="button"
                       onClick={() =>
                         onSelectProject({
-                          title: reel.title,
-                          description: reel.description,
+                          title: displayTitle,
+                          description: displayDesc,
                           category: reel.category,
                           duration: reel.duration,
                           videoUrl: reel.videoUrl,
@@ -148,73 +150,78 @@ export function ReelsShowcase({
           })()
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
-            {reelProjects.map((reel, idx) => (
-              <motion.button
-                key={reel.id}
-                type="button"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.3, delay: idx * 0.06 }}
-                onClick={() =>
-                  onSelectProject({
-                    title: reel.title,
-                    description: reel.description,
-                    category: reel.category,
-                    duration: reel.duration,
-                    videoUrl: reel.videoUrl,
-                    videoProvider: reel.videoProvider,
-                    thumbnailUrl: reel.thumbnailUrl,
-                    aspectRatio: '9:16',
-                  })
-                }
-                className="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-[#1E1B30] border border-white/10 text-left hover:border-[#D4FF58]/60 transition-colors cursor-pointer"
-              >
-                {!broken[reel.id] && reel.thumbnailUrl ? (
-                  <img
-                    src={assetUrl(reel.thumbnailUrl)}
-                    alt={reel.title}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setBroken((prev) => ({ ...prev, [reel.id]: true }))
-                    }
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-b from-[#231F3A] to-[#131120]">
-                    <Smartphone className="w-8 h-8 text-[#9D70FF]" />
+            {reelProjects.map((reel, idx) => {
+              const displayTitle = lang === 'bn' && reel.titleBn ? reel.titleBn : reel.title;
+              const displayDesc = lang === 'bn' && reel.descriptionBn ? reel.descriptionBn : reel.description;
+
+              return (
+                <motion.button
+                  key={reel.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.3, delay: idx * 0.06 }}
+                  onClick={() =>
+                    onSelectProject({
+                      title: displayTitle,
+                      description: displayDesc,
+                      category: reel.category,
+                      duration: reel.duration,
+                      videoUrl: reel.videoUrl,
+                      videoProvider: reel.videoProvider,
+                      thumbnailUrl: reel.thumbnailUrl,
+                      aspectRatio: '9:16',
+                    })
+                  }
+                  className="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-[#1E1B30] border border-white/10 text-left hover:border-[#D4FF58]/60 transition-colors cursor-pointer"
+                >
+                  {!broken[reel.id] && reel.thumbnailUrl ? (
+                    <img
+                      src={assetUrl(reel.thumbnailUrl)}
+                      alt={displayTitle}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setBroken((prev) => ({ ...prev, [reel.id]: true }))
+                      }
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-b from-[#231F3A] to-[#131120]">
+                      <Smartphone className="w-8 h-8 text-[#9D70FF]" />
+                    </div>
+                  )}
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-full bg-[#D4FF58] text-[#171525] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110">
+                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                    </span>
                   </div>
-                )}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-12 h-12 rounded-full bg-[#D4FF58] text-[#171525] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110">
-                    <Play className="w-5 h-5 fill-current ml-0.5" />
-                  </span>
-                </div>
-
-                <div className="absolute bottom-0 inset-x-0 p-4">
-                  <div className="flex items-center gap-2 text-[11px] text-[#C9C5D8] mb-1">
-                    {reel.duration && (
-                      <span className="font-mono tabular-nums text-[#D4FF58]">
-                        {reel.duration}
-                      </span>
-                    )}
-                    {reel.isSample && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#FF704D]">{t.works.sampleNote}</span>
-                      </>
-                    )}
+                  <div className="absolute bottom-0 inset-x-0 p-4">
+                    <div className="flex items-center gap-2 text-[11px] text-[#C9C5D8] mb-1">
+                      {reel.duration && (
+                        <span className="font-mono tabular-nums text-[#D4FF58]">
+                          {reel.duration}
+                        </span>
+                      )}
+                      {reel.isSample && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#FF704D]">{t.works.sampleNote}</span>
+                        </>
+                      )}
+                    </div>
+                    <h3 className="font-display text-sm sm:text-base font-bold text-white line-clamp-2">
+                      {displayTitle}
+                    </h3>
                   </div>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-white line-clamp-2">
-                    {reel.title}
-                  </h3>
-                </div>
-              </motion.button>
-            ))}
+                </motion.button>
+              );
+            })}
           </div>
         )}
       </div>

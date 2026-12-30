@@ -55,9 +55,12 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: 'latest-mahin-project',
     title: 'SICIP Technical Training Promo',
+    titleBn: 'এসআইসিআইপি টেকনিক্যাল ট্রেনিং প্রোমো',
     slug: 'sicip-technical-training-promo',
     description:
       'Commercial and motion-graphics promo edit for the SICIP skills training program at Saidpur Govt. Technical School & College — featuring kinetic Bengali typography, animated stipend counters, and crisp documentary pacing.',
+    descriptionBn:
+      'সৈয়দপুর সরকারি টেকনিক্যাল স্কুল ও কলেজে এসআইসিআইপি স্কিলস ট্রেনিং প্রোগ্রামের জন্য কমার্শিয়াল ও মোশন-গ্রাফিক্স প্রোমো এডিট—কাইনেটিক বাংলা টাইপোগ্রাফি, অ্যানিমেটেড স্টাইপেন্ড কাউন্টার এবং চমৎকার ডকুমেন্টারি পেসিং সহ।',
     category: 'Commercial Videos',
     videoProvider: 'mp4',
     videoUrl: assetUrl('/assets/aistudio/latest_project_web.mp4'),
@@ -72,9 +75,12 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     id: 'chachra-ward9-explainer-reel',
     title: 'Chachra Union Ward 9 — Civic Motion Short',
+    titleBn: 'চাচড়া ইউনিয়ন ওয়ার্ড ৯ — নাগরিক মোশন শর্ট',
     slug: 'chachra-ward9-civic-motion-short',
     description:
       'Vertical 9:16 civic motion-graphics short for Ward 9, Chachra Union — featuring kinetic Bengali typography, animated RTI legal cards, and clean timeline pacing.',
+    descriptionBn:
+      'ওয়ার্ড ৯, চাচড়া ইউনিয়নের জন্য ভার্টিক্যাল ৯:১৬ নাগরিক মোশন-গ্রাফিক্স শর্ট—কাইনেটিক বাংলা টাইপোগ্রাফি, অ্যানিমেটেড আরটিআই লিগ্যাল কার্ড এবং পরিচ্ছন্ন টাইমলাইন পেসিং।',
     category: 'Reels & Shorts',
     videoProvider: 'mp4',
     videoUrl: assetUrl('/assets/aistudio/chachra_ward9_explainer_9b0d2f99.mp4'),
